@@ -60,6 +60,7 @@ public interface ILegionHardwareService
     Task<CustomPowerLimits> GetCustomPowerLimitsAsync();
     Task<bool> SetCustomPowerLimitsAsync(CustomPowerLimits limits);
     Task<bool> SetMaxFanSpeedAsync(bool enabled);
+    Task<bool> SetFanSpeedTierAsync(int targetPwm);
 
     // Diagnostics / Packages
     Task<List<DriverPackageInfo>> GetLinuxModulePackagesAsync();

@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
@@ -11,6 +12,8 @@ namespace LenovoWorkspaceToolkit.App;
 
 public partial class App : Application
 {
+    private TrayIcon? _trayIcon;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -40,15 +43,67 @@ public partial class App : Application
                 rgbService,
                 ApplyTheme);
 
-            desktop.MainWindow = new MainWindow { DataContext = vm };
+            var mainWindow = new MainWindow { DataContext = vm };
+            desktop.MainWindow = mainWindow;
+
+            SetupTrayIcon(desktop, mainWindow, vm);
+
             desktop.ShutdownRequested += (_, _) =>
             {
+                _trayIcon?.Dispose();
                 automationEngine.Dispose();
                 WorkspaceLogger.Info("App", "Lenovo Workspace Toolkit shutdown complete.");
             };
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private void SetupTrayIcon(IClassicDesktopStyleApplicationLifetime desktop, Window mainWindow, MainWindowViewModel vm)
+    {
+        try
+        {
+            var menu = new NativeMenu();
+
+            var openItem = new NativeMenuItem("Open Lenovo Workspace Toolkit");
+            openItem.Click += (_, _) =>
+            {
+                mainWindow.Show();
+                mainWindow.WindowState = WindowState.Normal;
+                mainWindow.Activate();
+            };
+            menu.Add(openItem);
+            menu.Add(new NativeMenuItemSeparator());
+
+            foreach (var mode in Enum.GetValues<PowerMode>())
+            {
+                var item = new NativeMenuItem($"Power Mode: {mode}");
+                item.Click += (_, _) => vm.DashboardVm.SelectedPowerMode = mode;
+                menu.Add(item);
+            }
+
+            menu.Add(new NativeMenuItemSeparator());
+            var exitItem = new NativeMenuItem("Exit");
+            exitItem.Click += (_, _) => desktop.Shutdown();
+            menu.Add(exitItem);
+
+            _trayIcon = new TrayIcon
+            {
+                ToolTipText = "Lenovo Workspace Toolkit",
+                Menu = menu,
+                IsVisible = true
+            };
+            _trayIcon.Clicked += (_, _) =>
+            {
+                mainWindow.Show();
+                mainWindow.WindowState = WindowState.Normal;
+                mainWindow.Activate();
+            };
+        }
+        catch (Exception ex)
+        {
+            WorkspaceLogger.Warn("Tray", $"System tray unavailable: {ex.Message}");
+        }
     }
 
     public void ApplyTheme(AppThemeMode mode)

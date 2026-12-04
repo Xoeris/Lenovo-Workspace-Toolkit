@@ -11,6 +11,7 @@ if (args.Length == 0 || args[0] is "-h" or "--help" or "help")
     Console.WriteLine("  lwt sensors");
     Console.WriteLine("  lwt power get | set <Quiet|Balance|Performance|Extreme|Custom>");
     Console.WriteLine("  lwt battery get | set <Conservation|Normal|RapidCharge>");
+    Console.WriteLine("  lwt fan <auto|1|2|3|4|max>");
     return 0;
 }
 
@@ -62,6 +63,28 @@ switch (args[0].ToLowerInvariant())
             var ok = await hardware.SetBatteryModeAsync(mode);
             Console.WriteLine(ok ? $"Battery Mode set to {mode}." : "Failed (root permission required).");
             return ok ? 0 : 1;
+        }
+        break;
+
+    case "fan":
+        if (args.Length >= 2)
+        {
+            int pwm = args[1].ToLowerInvariant() switch
+            {
+                "auto" or "0" => -1,
+                "1" => 51,
+                "2" => 102,
+                "3" => 153,
+                "4" => 210,
+                "max" or "5" => 255,
+                _ => -999
+            };
+            if (pwm != -999)
+            {
+                var ok = await hardware.SetFanSpeedTierAsync(pwm);
+                Console.WriteLine(ok ? $"Instant Fan Speed set to {args[1]}." : "Failed (root permission required).");
+                return ok ? 0 : 1;
+            }
         }
         break;
 }

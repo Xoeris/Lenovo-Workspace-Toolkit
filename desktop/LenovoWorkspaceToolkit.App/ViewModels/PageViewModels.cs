@@ -46,6 +46,15 @@ public partial class DashboardViewModel : ObservableObject
     public IReadOnlyList<BatteryMode> BatteryModes { get; } = Enum.GetValues<BatteryMode>();
     public IReadOnlyList<AlwaysOnUsbMode> AlwaysOnUsbModes { get; } = Enum.GetValues<AlwaysOnUsbMode>();
     public IReadOnlyList<string> HybridModeLabels { get; } = new[] { "Hybrid", "Hybrid-iGPU Only", "Hybrid-Auto", "dGPU Only" };
+    public IReadOnlyList<string> FanSpeedTiers { get; } = new[]
+    {
+        "Auto (Normal Curve)",
+        "15% - 25% (Quiet)",
+        "35% - 45% (Balanced)",
+        "50% - 65% (High)",
+        "75% - 90% (Performance)",
+        "100% (5000 RPM Max)"
+    };
     public IReadOnlyList<WhiteKeyboardBacklightState> WhiteBacklightStates { get; } = Enum.GetValues<WhiteKeyboardBacklightState>();
     public ObservableCollection<int> RefreshRates { get; } = new();
     public ObservableCollection<FanCurvePoint> FanCurvePoints { get; } = new();
@@ -78,6 +87,7 @@ public partial class DashboardViewModel : ObservableObject
     [ObservableProperty] private int _gpuCtgpWatts = 115;
     [ObservableProperty] private bool _maxFanSpeed;
     [ObservableProperty] private bool _lockFanController;
+    [ObservableProperty] private string _selectedFanSpeedTier = "Auto (Normal Curve)";
 
     private bool _isInitializing = true;
 
@@ -255,6 +265,22 @@ public partial class DashboardViewModel : ObservableObject
     {
         var ok = await _hardware.SetFanCurveAsync(FanCurvePoints.ToList());
         _notify("Fan Curve", ok ? "Applied 10-point EC fan curve." : "Failed to write fan curve (requires legion_laptop + root).");
+    }
+
+    partial void OnSelectedFanSpeedTierChanged(string value)
+    {
+        if (_isInitializing) return;
+        WorkspaceLogger.LogAction("FanSpeedTier", $"Selected '{value}'");
+        int pwm = value switch
+        {
+            "15% - 25% (Quiet)" => 51,
+            "35% - 45% (Balanced)" => 102,
+            "50% - 65% (High)" => 153,
+            "75% - 90% (Performance)" => 210,
+            "100% (5000 RPM Max)" => 255,
+            _ => -1
+        };
+        _ = ApplyAsync(() => _hardware.SetFanSpeedTierAsync(pwm), "Instant Fan Speed", $"Applied {value}");
     }
 
     partial void OnMaxFanSpeedChanged(bool value)

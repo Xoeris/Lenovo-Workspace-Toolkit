@@ -33,6 +33,11 @@
                 </controls:CardControl>
 
                 <TextBlock Classes="group-title" Text="Fan Control (legion_hwmon)" Margin="0,8,0,6" />
+                <controls:CardControl IconSymbol="Gauge" Title="Instant Fan Speed Tier" Subtitle="Jump immediately to a target fan speed tier or return to Auto curve">
+                    <controls:CardControl.ActionContent>
+                        <ComboBox Width="210" ItemsSource="{Binding FanSpeedTiers}" SelectedItem="{Binding SelectedFanSpeedTier}" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
                 <controls:CardControl IconSymbol="WeatherBlowingSnow" Title="Maximum Fan Speed" Subtitle="Force both fans to 100% full speed">
                     <controls:CardControl.ActionContent>
                         <ToggleSwitch IsChecked="{Binding MaxFanSpeed}" OnContent="" OffContent="" />

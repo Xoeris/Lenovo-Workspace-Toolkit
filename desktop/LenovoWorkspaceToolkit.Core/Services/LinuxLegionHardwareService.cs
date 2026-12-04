@@ -502,6 +502,59 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         });
     }
 
+    public Task<bool> SetFanSpeedTierAsync(int targetPwm)
+    {
+        bool isMax = targetPwm >= 255;
+        bool isAuto = targetPwm < 0;
+
+        return Task.Run(() =>
+        {
+            bool ok = true;
+            var hwmonDir = FindLegionHwmonDir();
+            var ideapadFanMode = Path.Combine(IdeapadBase, "fan_mode");
+
+            void WritePwmPoints()
+            {
+                if (hwmonDir == null) return;
+                for (int i = 1; i <= 10; i++)
+                {
+                    int pwm = isAuto ? Math.Clamp(i * 25, 30, 255) : Math.Clamp(targetPwm, 25, 255);
+                    WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm"), pwm.ToString());
+                    WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm"), pwm.ToString());
+                }
+            }
+
+            if (Directory.Exists(_legionBase))
+            {
+                ok &= WriteIfExists(Path.Combine(_legionBase, "fan_maxspeed"), isMax ? "1" : "0");
+                ok &= WriteIfExists(Path.Combine(_legionBase, "fan_fullspeed"), isMax ? "1" : "0");
+                WritePwmPoints();
+                Thread.Sleep(150);
+                WritePwmPoints();
+            }
+            if (File.Exists(ideapadFanMode))
+                ok &= WriteSysfs(ideapadFanMode, isMax ? "2" : "0");
+
+            // Pass 2 (250ms later): full EC commit so target tier applies immediately
+            Thread.Sleep(250);
+            if (Directory.Exists(_legionBase))
+            {
+                foreach (var attr in new[] { "cpu_shortterm_powerlimit", "cpu_longterm_powerlimit", "cpu_peak_powerlimit", "gpu_ctgp_powerlimit", "gpu_ppab_powerlimit", "gpu_temperature_limit" })
+                {
+                    var p = Path.Combine(_legionBase, attr);
+                    var cur = ReadFirstLine(p);
+                    if (cur != null) WriteIfExists(p, cur);
+                }
+                ok &= WriteIfExists(Path.Combine(_legionBase, "lockfancontroller"), "0");
+                WritePwmPoints();
+            }
+            if (File.Exists(ideapadFanMode))
+                ok &= WriteSysfs(ideapadFanMode, isMax ? "2" : "0");
+
+            return ok;
+        });
+    }
+
     public Task<List<DriverPackageInfo>> GetLinuxModulePackagesAsync()
     {
         bool legionLoaded = Directory.Exists(_legionBase);

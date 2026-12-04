@@ -46,8 +46,10 @@ public class DisplayAudioFeatureService
     public bool SetRefreshRate(int hz)
     {
         if (!RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) return false;
-        WorkspaceLogger.Info("Display", $"Switching display refresh rate to {hz} Hz via xrandr.");
-        return RunProcess("xrandr", $"--rate {hz}");
+        WorkspaceLogger.Info("Display", $"Switching display refresh rate to {hz} Hz.");
+        return RunProcess("xrandr", $"--rate {hz}")
+               || RunProcess("wlr-randr", $"--output eDP-1 --mode 2560x1600@{hz}Hz")
+               || RunProcess("wlr-randr", $"--output eDP-1 --mode 1920x1200@{hz}Hz");
     }
 
     public bool TurnOffMonitors()
