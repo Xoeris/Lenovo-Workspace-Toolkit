@@ -374,10 +374,10 @@ public class LinuxLegionHardwareService : ILegionHardwareService
             for (int i = 1; i <= 10; i++)
             {
                 int temp = ReadInt(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_temp")) ?? (35 + i * 6);
-                int raw1 = ReadInt(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm")) ?? i;
-                int raw2 = ReadInt(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm")) ?? i;
-                int rpm1 = isLevelMode ? LevelToRpm(raw1, rpmTable) : raw1;
-                int rpm2 = isLevelMode ? LevelToRpm(raw2, rpmTable) : raw2;
+                int raw1 = ReadInt(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm")) ?? (i * 25);
+                int raw2 = ReadInt(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm")) ?? raw1;
+                int rpm1 = (int)Math.Round((Math.Clamp(raw1, 0, 255) / 255.0) * 5000.0);
+                int rpm2 = (int)Math.Round((Math.Clamp(raw2, 0, 255) / 255.0) * 5000.0);
                 points.Add(new FanCurvePoint(i, temp, rpm1, rpm2));
             }
             return Task.FromResult(points);
@@ -399,10 +399,10 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         bool ok = true;
         foreach (var pt in points)
         {
-            int val1 = isLevelMode ? RpmToLevel(pt.Fan1SpeedRpm, rpmTable) : pt.Fan1SpeedRpm;
-            int val2 = isLevelMode ? RpmToLevel(pt.Fan2SpeedRpm, rpmTable) : pt.Fan2SpeedRpm;
-            ok &= WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{pt.PointIndex}_pwm"), val1.ToString());
-            ok &= WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{pt.PointIndex}_pwm"), val2.ToString());
+            int pwm1 = (int)Math.Round(Math.Clamp(pt.Fan1SpeedRpm / 5000.0, 0.12, 1.0) * 255.0);
+            int pwm2 = (int)Math.Round(Math.Clamp(pt.Fan2SpeedRpm / 5000.0, 0.12, 1.0) * 255.0);
+            ok &= WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{pt.PointIndex}_pwm"), pwm1.ToString());
+            ok &= WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{pt.PointIndex}_pwm"), pwm2.ToString());
         }
         return Task.FromResult(ok);
     }
@@ -441,13 +441,13 @@ public class LinuxLegionHardwareService : ILegionHardwareService
             // On level-based Legion Slim 5 / LOQ ECs where fan_maxspeed/fan_fullspeed read back 0,
             // force all 10 fan curve points to max level (10 = 5000 RPM) or restore balanced ladder (1..10).
             var hwmonDir = FindLegionHwmonDir();
-            if (hwmonDir != null && string.Equals(ReadFirstLine(Path.Combine(_legionBase, "fancurve_speed_unit")), "level", StringComparison.OrdinalIgnoreCase))
+            if (hwmonDir != null)
             {
                 for (int i = 1; i <= 10; i++)
                 {
-                    int lvl = limits.MaxFanSpeed ? 10 : i;
-                    WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm"), lvl.ToString());
-                    WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm"), lvl.ToString());
+                    int pwm = limits.MaxFanSpeed ? 255 : Math.Clamp(i * 25, 30, 255);
+                    WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm"), pwm.ToString());
+                    WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm"), pwm.ToString());
                 }
             }
         }
