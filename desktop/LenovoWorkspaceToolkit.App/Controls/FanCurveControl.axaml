@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LenovoWorkspaceToolkit.App.Controls.FanCurveControl">
+    <Border Classes="card" Padding="16">
+        <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Fan Curve (Drag points vertically to adjust RPM)" FontSize="13" FontWeight="SemiBold" />
+                <TextBlock x:Name="HoverInfoText" Grid.Column="1" Text="10-Point EC Curve" FontSize="12" Foreground="{DynamicResource AccentBrush}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="56,*" RowDefinitions="220,24">
+                <!-- Y-Axis Labels -->
+                <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="*,*,*,*" Margin="0,0,8,0">
+                    <TextBlock Grid.Row="0" Text="5500" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                    <TextBlock Grid.Row="1" Text="3800" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="2" Text="2000" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="3" Text="0 RPM" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                </Grid>
+
+                <!-- Interactive Graph Canvas -->
+                <Border Grid.Row="0" Grid.Column="1" Background="#1A1A1A" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                    <Canvas x:Name="GraphCanvas" Background="Transparent" SizeChanged="GraphCanvas_SizeChanged" />
+                </Border>
+
+                <!-- X-Axis Labels -->
+                <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,*,*,*,*" Margin="0,4,0,0">
+                    <TextBlock Grid.Column="0" Text="40°C" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Left" />
+                    <TextBlock Grid.Column="1" Text="55°C" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="70°C" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                    <TextBlock Grid.Column="3" Text="85°C" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                    <TextBlock Grid.Column="4" Text="100°C" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" />
+                </Grid>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

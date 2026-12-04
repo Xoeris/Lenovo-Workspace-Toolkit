@@ -1,0 +1,11 @@
+
+# Build outputs
+bin/
+obj/
+**/bin/
+**/obj/
+node_modules/
+*.apk
+*.log
+*.keystore*
+.env

@@ -1,0 +1,272 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ic="using:FluentIcons.Avalonia"
+        xmlns:vm="using:LenovoWorkspaceToolkit.App.ViewModels"
+        xmlns:views="using:LenovoWorkspaceToolkit.App.Views"
+        x:Class="LenovoWorkspaceToolkit.App.Views.MainWindow"
+        Title="Lenovo Workspace Toolkit"
+        Width="1250"
+        Height="780"
+        MinWidth="760"
+        MinHeight="600"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        Background="{DynamicResource AppBackgroundBrush}">
+
+    <Window.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BatteryViewModel}">
+            <views:BatteryPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:KeyboardBacklightViewModel}">
+            <views:KeyboardBacklightPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AutomationViewModel}">
+            <views:AutomationPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MacroViewModel}">
+            <views:MacroPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PackagesViewModel}">
+            <views:PackagesPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsPage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DonateViewModel}">
+            <views:DonatePage />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+            <views:AboutPage />
+        </DataTemplate>
+    </Window.DataTemplates>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Exact WPF-UI Extended Title Bar -->
+        <Grid Grid.Row="0"
+              Height="38"
+              Background="Transparent"
+              PointerPressed="TitleBar_PointerPressed"
+              DoubleTapped="TitleBar_DoubleTapped"
+              ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+            <TextBlock Grid.Column="0"
+                       Margin="14,0,0,0"
+                       Text="{Binding WindowTitleText}"
+                       FontSize="12"
+                       VerticalAlignment="Center"
+                       IsHitTestVisible="False"
+                       Foreground="{DynamicResource TextPrimaryBrush}" />
+
+            <Button Grid.Column="1"
+                    Command="{Binding OpenLogCommand}"
+                    Background="{DynamicResource LogBadgeBg}"
+                    Foreground="#000000"
+                    FontSize="12"
+                    FontWeight="Medium"
+                    Padding="9,3"
+                    CornerRadius="4"
+                    Margin="0,0,6,0"
+                    VerticalAlignment="Center">Log</Button>
+
+            <Button Grid.Column="2"
+                    Click="DeviceBadge_Click"
+                    Background="{DynamicResource DeviceBadgeBg}"
+                    BorderThickness="0"
+                    CornerRadius="4"
+                    Padding="10,4"
+                    Margin="0,0,6,0"
+                    ToolTip.Tip="Device Information"
+                    VerticalAlignment="Center">
+                <TextBlock Text="{Binding DeviceBadgeText}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" />
+            </Button>
+
+            <Button Grid.Column="3"
+                    Command="{Binding ToggleThemeCommand}"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="8,4"
+                    CornerRadius="4"
+                    Margin="0,0,4,0"
+                    ToolTip.Tip="Toggle Dark / Light Theme"
+                    VerticalAlignment="Center">
+                <ic:SymbolIcon Symbol="DarkTheme" FontSize="15" Foreground="{DynamicResource TextPrimaryBrush}" />
+            </Button>
+
+            <!-- Window Caption Buttons (Minimize / Maximize / Close) -->
+            <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Stretch">
+                <Button Width="44" Height="38" Background="Transparent" BorderThickness="0" CornerRadius="0"
+                        Click="Minimize_Click" ToolTip.Tip="Minimize"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                    <ic:SymbolIcon Symbol="Subtract" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" />
+                </Button>
+                <Button Width="44" Height="38" Background="Transparent" BorderThickness="0" CornerRadius="0"
+                        Click="Maximize_Click" ToolTip.Tip="Maximize / Restore"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                    <ic:SymbolIcon Symbol="Maximize" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                </Button>
+                <Button Width="44" Height="38" Background="Transparent" BorderThickness="0" CornerRadius="0"
+                        Click="Close_Click" ToolTip.Tip="Close"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                    <ic:SymbolIcon Symbol="Dismiss" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Exact WPF-UI Narrow Vertical NavigationStore Rail + Rounded Content Frame -->
+        <Grid Grid.Row="1" Margin="8,2,10,10" ColumnDefinitions="74,*">
+            <Grid Grid.Column="0" RowDefinitions="*,Auto" Margin="0,0,6,0">
+                <!-- Primary Nav Items -->
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center" Spacing="2">
+                    <!-- Dashboard -->
+                    <Button Classes="nav-tile" Classes.active="{Binding IsDashboardActive}" Command="{Binding NavigateCommand}" CommandParameter="dashboard">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsDashboardActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="Home" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Dashboard" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsDashboardActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <!-- Keyboard Backlight -->
+                    <Button Classes="nav-tile" Classes.active="{Binding IsKeyboardActive}" Command="{Binding NavigateCommand}" CommandParameter="keyboard">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsKeyboardActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="Keyboard" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Keyboard" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsKeyboardActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <!-- Battery -->
+                    <Button Classes="nav-tile" Classes.active="{Binding IsBatteryActive}" Command="{Binding NavigateCommand}" CommandParameter="battery">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsBatteryActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="BatteryCheckmark" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Battery" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsBatteryActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <!-- Actions -->
+                    <Button Classes="nav-tile" Classes.active="{Binding IsActionsActive}" Command="{Binding NavigateCommand}" CommandParameter="automation">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsActionsActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="Rocket" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Actions" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsActionsActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <!-- Macro -->
+                    <Button Classes="nav-tile" Classes.active="{Binding IsMacroActive}" Command="{Binding NavigateCommand}" CommandParameter="macro">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsMacroActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="PlayCircle" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Macro" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsMacroActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <!-- Downloads / Modules -->
+                    <Button Classes="nav-tile" Classes.active="{Binding IsDownloadsActive}" Command="{Binding NavigateCommand}" CommandParameter="packages">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsDownloadsActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="Box" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Downloads" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsDownloadsActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                </StackPanel>
+
+                <!-- Footer Nav Items -->
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Spacing="2">
+                    <Button Classes="nav-tile" Classes.active="{Binding IsSettingsActive}" Command="{Binding NavigateCommand}" CommandParameter="settings">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsSettingsActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="Settings" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Settings" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsSettingsActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <Button Classes="nav-tile" Classes.active="{Binding IsDonateActive}" Command="{Binding NavigateCommand}" CommandParameter="donate">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsDonateActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="Heart" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="Donate" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsDonateActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+
+                    <Button Classes="nav-tile" Classes.active="{Binding IsAboutActive}" Command="{Binding NavigateCommand}" CommandParameter="about">
+                        <Grid>
+                            <Border Width="3" Height="22" CornerRadius="2" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsAboutActive}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="3">
+                                <ic:SymbolIcon Symbol="Info" FontSize="20" HorizontalAlignment="Center" />
+                                <TextBlock Text="About" FontSize="10" HorizontalAlignment="Center" IsVisible="{Binding !IsAboutActive}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Rounded Main Content Frame -->
+            <Border Grid.Column="1"
+                    Background="{DynamicResource AppSurfaceBrush}"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    ClipToBounds="True">
+                <Grid>
+                    <ScrollViewer x:Name="PageScrollViewer"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ContentControl x:Name="PageContentHost"
+                                        Margin="24,10,24,48"
+                                        Content="{Binding CurrentPage}" />
+                    </ScrollViewer>
+
+                    <!-- Snackbar Notification -->
+                    <Border IsVisible="{Binding IsSnackbarVisible}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="0,0,0,20"
+                            MinWidth="320"
+                            Background="{DynamicResource CardBackgroundBrush}"
+                            BorderBrush="{DynamicResource AccentBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="16,12"
+                            BoxShadow="0 4 16 0 #50000000">
+                        <StackPanel>
+                            <TextBlock Text="{Binding SnackbarTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{Binding SnackbarMessage}" FontSize="12" Margin="0,4,0,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Bottom Kernel Status Banner -->
+        <Border Grid.Row="2"
+                IsVisible="{Binding ShowKernelBanner}"
+                Background="{DynamicResource CautionBgBrush}"
+                Padding="16,5">
+            <TextBlock Text="{Binding KernelStatusBanner}"
+                       FontSize="12"
+                       Foreground="{DynamicResource CautionBrush}"
+                       HorizontalAlignment="Center" />
+        </Border>
+    </Grid>
+</Window>

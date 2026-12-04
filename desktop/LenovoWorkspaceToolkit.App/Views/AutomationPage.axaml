@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:controls="using:LenovoWorkspaceToolkit.App.Controls"
+             x:Class="LenovoWorkspaceToolkit.App.Views.AutomationPage">
+    <StackPanel Spacing="6">
+        <TextBlock Classes="page-title" Text="Actions" Margin="0,12,0,4" />
+        <TextBlock Text="If enabled, these actions will run automatically. Whenever state changes, all actions will be evaluated from top to bottom. Only actions that match current state will run."
+                   FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+        <controls:CardControl Title="Enable" Subtitle="Lenovo Workspace Toolkit must be running for automatic actions to work.">
+            <controls:CardControl.ActionContent>
+                <ToggleSwitch IsChecked="{Binding IsEnabled}" OnContent="" OffContent="" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <ItemsControl ItemsSource="{Binding Rules}" Margin="0,8,0,0">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Classes="card">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <ic:SymbolIcon Grid.Column="0" Symbol="Flow" FontSize="20" Margin="0,0,14,0" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Action}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <Button Grid.Column="2" Background="Transparent" BorderThickness="0"
+                                    Command="{Binding $parent[UserControl].DataContext.RemoveRuleCommand}"
+                                    CommandParameter="{Binding}">
+                                <ic:SymbolIcon Symbol="Delete" FontSize="16" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Classes="accent" Content="Add new" Command="{Binding AddRuleCommand}" HorizontalAlignment="Right" Margin="0,8,0,12" />
+
+        <TextBlock Classes="group-title" Text="Quick Actions" Margin="0,8,0,4" />
+        <TextBlock Text="Quick actions are available in the right click menu of the tray icon."
+                   FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12" />
+
+        <controls:CardControl IconSymbol="Play" Title="Toggle OSD" Subtitle="1 step" />
+        <controls:CardControl IconSymbol="Play" Title="Deactivate GPU" Subtitle="1 step" />
+    </StackPanel>
+</UserControl>

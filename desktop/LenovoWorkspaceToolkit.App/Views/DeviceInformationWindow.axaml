@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:LenovoWorkspaceToolkit.App.Controls"
+        x:Class="LenovoWorkspaceToolkit.App.Views.DeviceInformationWindow"
+        Title="Device Information"
+        Width="520"
+        Height="430"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <Grid RowDefinitions="*,Auto" Margin="20">
+        <ScrollViewer Grid.Row="0">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Device Information" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12" />
+                <controls:CardControl Title="Manufacturer" Subtitle="System vendor">
+                    <controls:CardControl.ActionContent>
+                        <TextBlock x:Name="VendorText" FontWeight="Medium" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+                <controls:CardControl Title="Model" Subtitle="Detected product name / version">
+                    <controls:CardControl.ActionContent>
+                        <TextBlock x:Name="ModelText" FontWeight="Medium" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+                <controls:CardControl Title="BIOS Version" Subtitle="System firmware revision">
+                    <controls:CardControl.ActionContent>
+                        <TextBlock x:Name="BiosText" FontWeight="Medium" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+                <controls:CardControl Title="Operating System" Subtitle="Runtime OS">
+                    <controls:CardControl.ActionContent>
+                        <TextBlock x:Name="OsText" FontWeight="Medium" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+                <controls:CardControl Title="Sysfs Backend" Subtitle="LenovoLegionLinux / ideapad_acpi path">
+                    <controls:CardControl.ActionContent>
+                        <TextBlock x:Name="SysfsText" FontWeight="Medium" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+            </StackPanel>
+        </ScrollViewer>
+        <Button Grid.Row="1" Classes="accent" Content="Close" HorizontalAlignment="Right" Margin="0,12,0,0" Click="Close_Click" />
+    </Grid>
+</Window>

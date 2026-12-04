@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:controls="using:LenovoWorkspaceToolkit.App.Controls"
+             x:Class="LenovoWorkspaceToolkit.App.Views.DonatePage">
+    <StackPanel Spacing="10">
+        <TextBlock Classes="page-title" Text="Donate &amp; Support" />
+
+        <Border Classes="card" Padding="20">
+            <StackPanel Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <ic:SymbolIcon Symbol="Heart" FontSize="24" Foreground="{DynamicResource AccentBrush}" />
+                    <TextBlock Text="Support Open-Source Development" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Text="Lenovo Workspace Toolkit is free, open-source software built on top of the community work of LenovoLegionToolkit and LenovoLegionLinux. If you find it useful, consider supporting the upstream projects and contributors."
+                           FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <controls:CardControl IconSymbol="Code" Title="LenovoLegionToolkit (Original WPF Design)" Subtitle="Credit to BartoszCichecki &amp; LenovoLegionToolkit-Team for the original Windows application and Fluent UI design.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="GitHub" Foreground="{DynamicResource AccentBrush}" FontWeight="Medium" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl IconSymbol="DeveloperBoard" Title="LenovoLegionLinux (Linux Kernel &amp; Sysfs)" Subtitle="Credit to johnfanv2 &amp; LenovoLegionLinux contributors for the legion_laptop kernel module and EC documentation.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="GitHub" Foreground="{DynamicResource AccentBrush}" FontWeight="Medium" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl IconSymbol="Sparkle" Title="XIME.Animation" Subtitle="Spring physics and motion curve transitions powering Lenovo Workspace Toolkit navigation.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="Included" Foreground="{DynamicResource TextSecondaryBrush}" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:LenovoWorkspaceToolkit.App.Controls"
+        x:Class="LenovoWorkspaceToolkit.App.Views.GodModeWindow"
+        Title="Custom Mode (GodMode) Settings"
+        Width="720"
+        Height="620"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <Grid RowDefinitions="*,Auto" Margin="20">
+        <ScrollViewer Grid.Row="0">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Custom Mode" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock Text="Configure LenovoLegionLinux EC power limits and fan controller curves." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+
+                <TextBlock Classes="group-title" Text="CPU Power Limits" Margin="0,4,0,6" />
+                <controls:CardControl IconSymbol="TopSpeed" Title="CPU Short-Term Power Limit (PL2)" Subtitle="Burst wattage limit (15W – 150W)">
+                    <controls:CardControl.ActionContent>
+                        <NumericUpDown Value="{Binding CpuShortTermWatts}" Minimum="15" Maximum="150" Width="130" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+                <controls:CardControl IconSymbol="Gauge" Title="CPU Long-Term Power Limit (PL1)" Subtitle="Sustained wattage limit (15W – 125W)">
+                    <controls:CardControl.ActionContent>
+                        <NumericUpDown Value="{Binding CpuLongTermWatts}" Minimum="15" Maximum="125" Width="130" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+
+                <TextBlock Classes="group-title" Text="GPU Power Limits" Margin="0,8,0,6" />
+                <controls:CardControl IconSymbol="DeveloperBoard" Title="GPU Configurable TGP (cTGP)" Subtitle="Discrete GPU power limit in Watts (35W – 175W)">
+                    <controls:CardControl.ActionContent>
+                        <NumericUpDown Value="{Binding GpuCtgpWatts}" Minimum="35" Maximum="175" Width="130" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+
+                <TextBlock Classes="group-title" Text="Fan Control (legion_hwmon)" Margin="0,8,0,6" />
+                <controls:CardControl IconSymbol="WeatherBlowingSnow" Title="Maximum Fan Speed" Subtitle="Force both fans to 100% full speed">
+                    <controls:CardControl.ActionContent>
+                        <ToggleSwitch IsChecked="{Binding MaxFanSpeed}" OnContent="" OffContent="" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+                <controls:CardControl IconSymbol="LockClosed" Title="Lock Fan Controller" Subtitle="Use custom EC fan curve table instead of BIOS auto curve">
+                    <controls:CardControl.ActionContent>
+                        <ToggleSwitch IsChecked="{Binding LockFanController}" OnContent="" OffContent="" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+
+                <TextBlock Classes="group-title" Text="Fan Curve (EC)" Margin="0,8,0,6" />
+                <controls:FanCurveControl Points="{Binding FanCurvePoints}" />
+                <Button Content="Write Fan Curve to EC" Command="{Binding SaveFanCurveCommand}" HorizontalAlignment="Right" Margin="0,4,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,12,0,0">
+            <Button Content="Cancel" Click="Close_Click" Padding="18,8" />
+            <Button Classes="accent" Content="Apply" Command="{Binding ApplyCustomPowerLimitsCommand}" Click="Close_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

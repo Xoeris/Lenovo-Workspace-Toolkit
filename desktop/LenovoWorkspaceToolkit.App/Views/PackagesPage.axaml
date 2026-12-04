@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LenovoWorkspaceToolkit.App.Views.PackagesPage">
+    <StackPanel Spacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Classes="page-title" Text="Drivers &amp; Linux Kernel Modules" />
+            <Button Grid.Column="1" Content="Refresh Status" Command="{Binding RefreshCommand}" VerticalAlignment="Center" />
+        </Grid>
+
+        <ItemsControl ItemsSource="{Binding Packages}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Classes="card">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Border Classes="badge" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding Status}" FontSize="12" FontWeight="Medium" />
+                                </Border>
+                                <TextBlock Text="{Binding Version}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

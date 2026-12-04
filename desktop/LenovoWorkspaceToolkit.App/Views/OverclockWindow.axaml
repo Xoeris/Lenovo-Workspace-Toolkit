@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:LenovoWorkspaceToolkit.App.Controls"
+        x:Class="LenovoWorkspaceToolkit.App.Views.OverclockWindow"
+        Title="Overclock GPU"
+        Width="520"
+        Height="340"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <Grid RowDefinitions="*,Auto" Margin="20">
+        <StackPanel Grid.Row="0" Spacing="10">
+            <TextBlock Text="Overclock GPU" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="Adjust discrete GPU core and memory clock offsets." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+
+            <controls:CardControl IconSymbol="TopSpeed" Title="Core Clock Offset (MHz)" Subtitle="Range: 0 to +200 MHz">
+                <controls:CardControl.ActionContent>
+                    <NumericUpDown x:Name="CoreOffsetInput" Value="0" Minimum="0" Maximum="200" Increment="10" Width="130" />
+                </controls:CardControl.ActionContent>
+            </controls:CardControl>
+
+            <controls:CardControl IconSymbol="DeveloperBoard" Title="Memory Clock Offset (MHz)" Subtitle="Range: 0 to +400 MHz">
+                <controls:CardControl.ActionContent>
+                    <NumericUpDown x:Name="MemOffsetInput" Value="0" Minimum="0" Maximum="400" Increment="25" Width="130" />
+                </controls:CardControl.ActionContent>
+            </controls:CardControl>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="Cancel" Click="Close_Click" Padding="18,8" />
+            <Button Classes="accent" Content="Apply" Click="Close_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

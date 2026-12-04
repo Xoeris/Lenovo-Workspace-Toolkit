@@ -1,0 +1,141 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#1C1C1C" />
+                    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#242424" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#2B2B2B" />
+                    <SolidColorBrush x:Key="CardHoverBrush" Color="#323232" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#383838" />
+                    <SolidColorBrush x:Key="NavActiveBrush" Color="#2D2D2D" />
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A6A6A6" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#4CC2FF" />
+                    <SolidColorBrush x:Key="AccentButtonBg" Color="#4CC2FF" />
+                    <SolidColorBrush x:Key="AccentButtonFg" Color="#000000" />
+                    <SolidColorBrush x:Key="ProgressTrackBrush" Color="#454545" />
+                    <SolidColorBrush x:Key="CautionBrush" Color="#FCE100" />
+                    <SolidColorBrush x:Key="CautionBgBrush" Color="#33FCE100" />
+                    <SolidColorBrush x:Key="LogBadgeBg" Color="#F59E0B" />
+                    <SolidColorBrush x:Key="DeviceBadgeBg" Color="#2B2B2B" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F3F3F3" />
+                    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#F9F9F9" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="CardHoverBrush" Color="#F5F5F5" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#E5E5E5" />
+                    <SolidColorBrush x:Key="NavActiveBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1A1A1A" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5E5E5E" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#0067C0" />
+                    <SolidColorBrush x:Key="AccentButtonBg" Color="#0067C0" />
+                    <SolidColorBrush x:Key="AccentButtonFg" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ProgressTrackBrush" Color="#E0E0E0" />
+                    <SolidColorBrush x:Key="CautionBrush" Color="#9D5D00" />
+                    <SolidColorBrush x:Key="CautionBgBrush" Color="#22FCE100" />
+                    <SolidColorBrush x:Key="LogBadgeBg" Color="#F59E0B" />
+                    <SolidColorBrush x:Key="DeviceBadgeBg" Color="#EAEAEA" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- Page Title (Exact WPF-UI 24px SemiBold) -->
+    <Style Selector="TextBlock.page-title">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Margin" Value="0,12,0,16" />
+    </Style>
+
+    <!-- Section / Group Header (Exact WPF-UI 20px Medium) -->
+    <Style Selector="TextBlock.group-title">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Margin" Value="0,16,0,12" />
+    </Style>
+
+    <!-- Card Container (Exact WPF-UI CardControl) -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Padding" Value="16,14" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <!-- Sensor Card -->
+    <Style Selector="Border.sensor-card">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="14,12" />
+    </Style>
+
+    <!-- Accent Primary Button (Blue "Add new" / "Record") -->
+    <Style Selector="Button.accent">
+        <Setter Property="Background" Value="{DynamicResource AccentButtonBg}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentButtonFg}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="24,8" />
+    </Style>
+
+    <!-- Left Vertical Navigation Tile (Exact WPF-UI NavigationStore) -->
+    <Style Selector="Button.nav-tile">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Width" Value="66" />
+        <Setter Property="Height" Value="58" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.nav-tile:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource NavActiveBrush}" />
+    </Style>
+    <Style Selector="Button.nav-tile.active">
+        <Setter Property="Background" Value="{DynamicResource NavActiveBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+
+    <!-- Settings Sub-Nav Item -->
+    <Style Selector="Button.settings-nav">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.settings-nav:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource CardHoverBrush}" />
+    </Style>
+    <Style Selector="Button.settings-nav.active">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+    </Style>
+
+    <!-- Sensor Mini ProgressBar -->
+    <Style Selector="ProgressBar.sensor-bar">
+        <Setter Property="Height" Value="5" />
+        <Setter Property="MinWidth" Value="46" />
+        <Setter Property="Width" Value="46" />
+        <Setter Property="CornerRadius" Value="2" />
+        <Setter Property="Background" Value="{DynamicResource ProgressTrackBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+</Styles>
