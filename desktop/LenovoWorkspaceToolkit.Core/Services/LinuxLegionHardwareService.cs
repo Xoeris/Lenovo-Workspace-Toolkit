@@ -461,6 +461,31 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         return Task.FromResult(ok);
     }
 
+    public Task<bool> SetMaxFanSpeedAsync(bool enabled)
+    {
+        return Task.Run(() =>
+        {
+            bool ok = true;
+            if (Directory.Exists(_legionBase))
+            {
+                ok &= WriteIfExists(Path.Combine(_legionBase, "fan_maxspeed"), enabled ? "1" : "0");
+                ok &= WriteIfExists(Path.Combine(_legionBase, "fan_fullspeed"), enabled ? "1" : "0");
+
+                var hwmonDir = FindLegionHwmonDir();
+                if (hwmonDir != null)
+                {
+                    for (int i = 1; i <= 10; i++)
+                    {
+                        int pwm = enabled ? 255 : Math.Clamp(i * 25, 30, 255);
+                        WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm"), pwm.ToString());
+                        WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm"), pwm.ToString());
+                    }
+                }
+            }
+            return ok;
+        });
+    }
+
     public Task<List<DriverPackageInfo>> GetLinuxModulePackagesAsync()
     {
         bool legionLoaded = Directory.Exists(_legionBase);

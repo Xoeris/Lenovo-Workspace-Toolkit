@@ -255,7 +255,8 @@ public partial class DashboardViewModel : ObservableObject
 
     partial void OnMaxFanSpeedChanged(bool value)
     {
-        if (!_isInitializing) _ = ApplyCustomPowerLimitsAsync();
+        if (!_isInitializing)
+            _ = ApplyAsync(() => _hardware.SetMaxFanSpeedAsync(value), "Maximum Fan Speed", value ? "Enabled (Max RPM)" : "Disabled (Normal Curve)");
     }
 
     [RelayCommand]
