@@ -401,7 +401,8 @@ public class LinuxLegionHardwareService : ILegionHardwareService
 
     public Task<CustomPowerLimits> GetCustomPowerLimitsAsync()
     {
-        bool maxFan = ReadInt(Path.Combine(_legionBase, "fan_fullspeed")) == 1
+        bool maxFan = ReadInt(Path.Combine(_legionBase, "fan_maxspeed")) == 1
+                      || ReadInt(Path.Combine(_legionBase, "fan_fullspeed")) == 1
                       || ReadInt(Path.Combine(IdeapadBase, "fan_mode")) == 2;
         return Task.FromResult(new CustomPowerLimits(
             ReadInt(Path.Combine(_legionBase, "cpu_shortterm_powerlimit")) ?? 80,
@@ -425,6 +426,7 @@ public class LinuxLegionHardwareService : ILegionHardwareService
             ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_ctgp_powerlimit"), limits.GpuCtgpWatts.ToString());
             ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_ppab_powerlimit"), limits.GpuPpabWatts.ToString());
             ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_temperature_limit"), limits.GpuTempLimitC.ToString());
+            ok &= WriteIfExists(Path.Combine(_legionBase, "fan_maxspeed"), limits.MaxFanSpeed ? "1" : "0");
             ok &= WriteIfExists(Path.Combine(_legionBase, "fan_fullspeed"), limits.MaxFanSpeed ? "1" : "0");
             ok &= WriteIfExists(Path.Combine(_legionBase, "lockfancontroller"), limits.LockFanController ? "1" : "0");
         }
