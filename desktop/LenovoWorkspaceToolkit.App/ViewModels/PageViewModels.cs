@@ -262,7 +262,14 @@ public partial class DashboardViewModel : ObservableObject
         if (!_isInitializing)
         {
             WorkspaceLogger.LogAction("MaxFanSpeedToggle", $"Toggled to {value}");
-            _ = ApplyAsync(() => _hardware.SetMaxFanSpeedAsync(value), "Maximum Fan Speed", value ? "Enabled (Max RPM)" : "Disabled (Normal Curve)");
+            _ = Task.Run(async () =>
+            {
+                await _hardware.SetMaxFanSpeedAsync(value);
+                await Task.Delay(250);
+                var limits = new CustomPowerLimits(CpuShortTermWatts, CpuLongTermWatts, CpuShortTermWatts + 15, GpuCtgpWatts, 25, 87, value, LockFanController);
+                var ok = await _hardware.SetCustomPowerLimitsAsync(limits);
+                _notify("Maximum Fan Speed", ok ? (value ? "Enabled (Max RPM)" : "Disabled (Normal Curve)") : "Failed to write sysfs.");
+            });
         }
     }
 
