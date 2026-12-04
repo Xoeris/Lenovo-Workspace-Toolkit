@@ -401,6 +401,8 @@ public class LinuxLegionHardwareService : ILegionHardwareService
 
     public Task<CustomPowerLimits> GetCustomPowerLimitsAsync()
     {
+        bool maxFan = ReadInt(Path.Combine(_legionBase, "fan_fullspeed")) == 1
+                      || ReadInt(Path.Combine(IdeapadBase, "fan_mode")) == 2;
         return Task.FromResult(new CustomPowerLimits(
             ReadInt(Path.Combine(_legionBase, "cpu_shortterm_powerlimit")) ?? 80,
             ReadInt(Path.Combine(_legionBase, "cpu_longterm_powerlimit")) ?? 55,
@@ -408,7 +410,7 @@ public class LinuxLegionHardwareService : ILegionHardwareService
             ReadInt(Path.Combine(_legionBase, "gpu_ctgp_powerlimit")) ?? 115,
             ReadInt(Path.Combine(_legionBase, "gpu_ppab_powerlimit")) ?? 25,
             ReadInt(Path.Combine(_legionBase, "gpu_temperature_limit")) ?? 87,
-            ReadInt(Path.Combine(_legionBase, "fan_fullspeed")) == 1,
+            maxFan,
             ReadInt(Path.Combine(_legionBase, "lockfancontroller")) == 1));
     }
 
@@ -427,11 +429,11 @@ public class LinuxLegionHardwareService : ILegionHardwareService
             ok &= WriteIfExists(Path.Combine(_legionBase, "lockfancontroller"), limits.LockFanController ? "1" : "0");
         }
 
-        // Also support ideapad_acpi fan_mode when legion_laptop is not loaded
+        // ideapad_acpi fan_mode: 2 = Dust Cleaning / Maximum Fan Speed, 0 = Auto/Standard
         var ideapadFanMode = Path.Combine(IdeapadBase, "fan_mode");
         if (File.Exists(ideapadFanMode))
         {
-            ok &= WriteSysfs(ideapadFanMode, limits.MaxFanSpeed ? "133" : "0");
+            ok &= WriteSysfs(ideapadFanMode, limits.MaxFanSpeed ? "2" : "0");
         }
         return Task.FromResult(ok);
     }
@@ -532,7 +534,9 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         foreach (var dir in Directory.GetDirectories("/sys/class/hwmon"))
         {
             var name = ReadFirstLine(Path.Combine(dir, "name"));
-            if (name != null && name.Contains("legion", StringComparison.OrdinalIgnoreCase))
+            if (name != null &&
+                (name.Contains("legion", StringComparison.OrdinalIgnoreCase) ||
+                 name.Contains("lenovo_wmi", StringComparison.OrdinalIgnoreCase)))
                 return dir;
         }
         return null;
