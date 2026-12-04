@@ -466,6 +466,14 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         return Task.Run(() =>
         {
             bool ok = true;
+
+            // Trigger instant max fan blast / instant normal via ideapad_acpi fan_mode (2 = Dust Cleaning / Instant Max, 0 = Auto)
+            var ideapadFanMode = Path.Combine(IdeapadBase, "fan_mode");
+            if (File.Exists(ideapadFanMode))
+            {
+                ok &= WriteSysfs(ideapadFanMode, enabled ? "2" : "0");
+            }
+
             if (Directory.Exists(_legionBase))
             {
                 ok &= WriteIfExists(Path.Combine(_legionBase, "fan_maxspeed"), enabled ? "1" : "0");
