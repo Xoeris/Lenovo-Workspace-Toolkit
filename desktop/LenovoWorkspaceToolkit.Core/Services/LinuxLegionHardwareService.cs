@@ -581,21 +581,31 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         return bestIdx + 1;
     }
 
-    private static string? FindLegionHwmonDir()
+    private string? FindLegionHwmonDir()
     {
+        // Always prefer legion_laptop's own hwmon directory (contains pwm1_auto_point* & fan*_input)
+        var directHwmon = Path.Combine(_legionBase, "hwmon");
+        if (Directory.Exists(directHwmon))
+        {
+            var first = Directory.GetDirectories(directHwmon).FirstOrDefault();
+            if (first != null) return first;
+        }
+
         if (!Directory.Exists("/sys/class/hwmon")) return null;
+        string? fallbackWmi = null;
         foreach (var dir in Directory.GetDirectories("/sys/class/hwmon"))
         {
             var name = ReadFirstLine(Path.Combine(dir, "name"));
-            if (name != null &&
-                (name.Contains("legion", StringComparison.OrdinalIgnoreCase) ||
-                 name.Contains("lenovo_wmi", StringComparison.OrdinalIgnoreCase)))
+            if (name == null) continue;
+            if (name.Contains("legion", StringComparison.OrdinalIgnoreCase))
                 return dir;
+            if (name.Contains("lenovo_wmi", StringComparison.OrdinalIgnoreCase))
+                fallbackWmi = dir;
         }
-        return null;
+        return fallbackWmi;
     }
 
-    private static (int fan1, int fan2) ReadLegionFans()
+    private (int fan1, int fan2) ReadLegionFans()
     {
         var hwmon = FindLegionHwmonDir();
         if (hwmon == null) return (0, 0);
