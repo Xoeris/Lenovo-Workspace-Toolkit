@@ -9,3 +9,13 @@ node_modules/
 *.log
 *.keystore*
 .env
+
+# Kernel module build artifacts
+*.ko
+*.o
+*.mod
+*.mod.c
+*.order
+*.symvers
+.*.cmd
+.tmp_versions/

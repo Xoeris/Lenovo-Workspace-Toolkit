@@ -16,6 +16,10 @@ fi
 
 echo "Launching Lenovo Workspace Toolkit as root (for /sys/module/legion_laptop access)..."
 if [ -t 0 ] && command -v sudo >/dev/null 2>&1; then
+    if [ ! -d "/sys/module/legion_laptop" ] && [ -x "$SCRIPT_DIR/linux/install-legion-module.sh" ]; then
+        echo "legion_laptop kernel module not loaded — auto-installing..."
+        sudo "$SCRIPT_DIR/linux/install-legion-module.sh" || true
+    fi
     exec sudo -E env \
         DISPLAY="${DISPLAY:-:0}" \
         XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}" \
