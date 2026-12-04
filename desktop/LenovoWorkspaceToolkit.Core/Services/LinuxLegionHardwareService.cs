@@ -467,13 +467,6 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         {
             bool ok = true;
 
-            // Trigger instant max fan blast / instant normal via ideapad_acpi fan_mode (2 = Dust Cleaning / Instant Max, 0 = Auto)
-            var ideapadFanMode = Path.Combine(IdeapadBase, "fan_mode");
-            if (File.Exists(ideapadFanMode))
-            {
-                ok &= WriteSysfs(ideapadFanMode, enabled ? "2" : "0");
-            }
-
             if (Directory.Exists(_legionBase))
             {
                 ok &= WriteIfExists(Path.Combine(_legionBase, "fan_maxspeed"), enabled ? "1" : "0");
@@ -490,6 +483,15 @@ public class LinuxLegionHardwareService : ILegionHardwareService
                     }
                 }
             }
+
+            // IMPORTANT: Write ideapad_acpi fan_mode LAST (after pwm1_auto_point*) so the EC triggers
+            // instant 5000 RPM (2) or instant normal (0) without pwm writes resetting it to slow ramp.
+            var ideapadFanMode = Path.Combine(IdeapadBase, "fan_mode");
+            if (File.Exists(ideapadFanMode))
+            {
+                ok &= WriteSysfs(ideapadFanMode, enabled ? "2" : "0");
+            }
+
             return ok;
         });
     }
