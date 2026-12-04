@@ -115,8 +115,8 @@ It faithfully ports the Windows 11 Fluent UI/UX design and workflow of [**Lenovo
 ```text
 Lenovo-Workspace-Toolkit/
 ├── LenovoWorkspaceToolkit.sln
-├── Preview.sh                                      # Linux build + elevated (sudo/pkexec) launcher
-├── Preview.bat                                     # Windows build + launcher
+├── linux/Preview.sh                                      # Linux build + elevated (sudo/pkexec) launcher
+├── windows\Preview.bat                                     # Windows build + launcher
 ├── LICENSE                                         # GNU General Public License v3.0
 ├── README.md
 └── desktop/
@@ -183,12 +183,12 @@ Lenovo-Workspace-Toolkit/
 `Preview.sh` builds as your regular user and launches the compiled binary with elevated privileges (`sudo -E` in terminals, or `pkexec` non-interactively) so sysfs and `/dev/hidraw*` writes work immediately:
 ```bash
 chmod +x Preview.sh
-./Preview.sh
+./linux/Preview.sh
 ```
 
 ### Windows
 ```bat
-Preview.bat
+windows\Preview.bat
 ```
 
 ### Manual Build & Run
@@ -238,7 +238,7 @@ sudo lwt battery set Conservation
 
 ## Troubleshooting
 
-- **Sysfs / Fan / Power Mode writes fail with permission denied:** Launch via `./Preview.sh` (runs with `sudo -E`) or configure udev/polkit rules for `/sys/module/legion_laptop` and `/sys/firmware/acpi/platform_profile`.
+- **Sysfs / Fan / Power Mode writes fail with permission denied:** Launch via `./linux/Preview.sh` (runs with `sudo -E`) or configure udev/polkit rules for `/sys/module/legion_laptop` and `/sys/firmware/acpi/platform_profile`.
 - **`legion_laptop` kernel module not detected:** The app automatically falls back to standard `ideapad_acpi` and `/sys/firmware/acpi/platform_profile`. To unlock full EC fan curves and custom wattage limits, install the `legion_laptop` DKMS module from [LenovoLegionLinux](https://github.com/johnfanv2/LenovoLegionLinux).
 - **Keyboard RGB doesn't change:** Ensure you are running with root privileges or have a udev rule granting write access to `/dev/hidraw*` for Vendor ID `048d` (ITE Tech).
 
