@@ -428,7 +428,18 @@ public class LinuxLegionHardwareService : ILegionHardwareService
         bool ok = true;
         if (Directory.Exists(_legionBase))
         {
-            // Instant fan speed switch first (all 10 points immediately to 255 or normal curve)
+            ok &= WriteIfExists(Path.Combine(_legionBase, "cpu_shortterm_powerlimit"), limits.CpuShortTermWatts.ToString());
+            ok &= WriteIfExists(Path.Combine(_legionBase, "cpu_longterm_powerlimit"), limits.CpuLongTermWatts.ToString());
+            ok &= WriteIfExists(Path.Combine(_legionBase, "cpu_peak_powerlimit"), limits.CpuPeakWatts.ToString());
+            ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_ctgp_powerlimit"), limits.GpuCtgpWatts.ToString());
+            ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_ppab_powerlimit"), limits.GpuPpabWatts.ToString());
+            ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_temperature_limit"), limits.GpuTempLimitC.ToString());
+            ok &= WriteIfExists(Path.Combine(_legionBase, "fan_maxspeed"), limits.MaxFanSpeed ? "1" : "0");
+            ok &= WriteIfExists(Path.Combine(_legionBase, "fan_fullspeed"), limits.MaxFanSpeed ? "1" : "0");
+            ok &= WriteIfExists(Path.Combine(_legionBase, "lockfancontroller"), limits.LockFanController ? "1" : "0");
+
+            // On level-based Legion Slim 5 / LOQ ECs where fan_maxspeed/fan_fullspeed read back 0,
+            // force all 10 fan curve points to max level (10 = 5000 RPM) or restore balanced ladder (1..10).
             var hwmonDir = FindLegionHwmonDir();
             if (hwmonDir != null)
             {
@@ -439,16 +450,6 @@ public class LinuxLegionHardwareService : ILegionHardwareService
                     WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm"), pwm.ToString());
                 }
             }
-
-            ok &= WriteIfExists(Path.Combine(_legionBase, "fan_maxspeed"), limits.MaxFanSpeed ? "1" : "0");
-            ok &= WriteIfExists(Path.Combine(_legionBase, "fan_fullspeed"), limits.MaxFanSpeed ? "1" : "0");
-            ok &= WriteIfExists(Path.Combine(_legionBase, "lockfancontroller"), limits.LockFanController ? "1" : "0");
-            ok &= WriteIfExists(Path.Combine(_legionBase, "cpu_shortterm_powerlimit"), limits.CpuShortTermWatts.ToString());
-            ok &= WriteIfExists(Path.Combine(_legionBase, "cpu_longterm_powerlimit"), limits.CpuLongTermWatts.ToString());
-            ok &= WriteIfExists(Path.Combine(_legionBase, "cpu_peak_powerlimit"), limits.CpuPeakWatts.ToString());
-            ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_ctgp_powerlimit"), limits.GpuCtgpWatts.ToString());
-            ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_ppab_powerlimit"), limits.GpuPpabWatts.ToString());
-            ok &= WriteIfExists(Path.Combine(_legionBase, "gpu_temperature_limit"), limits.GpuTempLimitC.ToString());
         }
 
         // ideapad_acpi fan_mode: 2 = Dust Cleaning / Maximum Fan Speed, 0 = Auto/Standard
