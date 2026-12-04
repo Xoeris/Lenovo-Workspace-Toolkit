@@ -475,11 +475,17 @@ public class LinuxLegionHardwareService : ILegionHardwareService
                 var hwmonDir = FindLegionHwmonDir();
                 if (hwmonDir != null)
                 {
-                    for (int i = 1; i <= 10; i++)
+                    // Double-commit PWM table (~150ms apart) so the Legion EC immediately reloads
+                    // and jumps to 5000 RPM / normal without waiting for a second Apply press.
+                    for (int pass = 0; pass < 2; pass++)
                     {
-                        int pwm = enabled ? 255 : Math.Clamp(i * 25, 30, 255);
-                        WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm"), pwm.ToString());
-                        WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm"), pwm.ToString());
+                        for (int i = 1; i <= 10; i++)
+                        {
+                            int pwm = enabled ? 255 : Math.Clamp(i * 25, 30, 255);
+                            WriteIfExists(Path.Combine(hwmonDir, $"pwm1_auto_point{i}_pwm"), pwm.ToString());
+                            WriteIfExists(Path.Combine(hwmonDir, $"pwm2_auto_point{i}_pwm"), pwm.ToString());
+                        }
+                        if (pass == 0) Thread.Sleep(150);
                     }
                 }
             }
