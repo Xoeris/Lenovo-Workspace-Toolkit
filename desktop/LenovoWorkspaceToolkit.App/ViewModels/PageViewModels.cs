@@ -200,7 +200,11 @@ public partial class DashboardViewModel : ObservableObject
     partial void OnSelectedPowerModeChanged(PowerMode value)
     {
         OnPropertyChanged(nameof(IsCustomModeSelected));
-        if (!_isInitializing) _ = ApplyAsync(() => _hardware.SetPowerModeAsync(value), "Power Mode", $"Switched to {value}");
+        if (!_isInitializing)
+        {
+            WorkspaceLogger.LogAction("PowerMode", $"Changed to {value}");
+            _ = ApplyAsync(() => _hardware.SetPowerModeAsync(value), "Power Mode", $"Switched to {value}");
+        }
     }
     partial void OnSelectedBatteryModeChanged(BatteryMode value) { if (!_isInitializing) _ = ApplyAsync(() => _hardware.SetBatteryModeAsync(value), "Battery Mode", $"Set to {value}"); }
     partial void OnSelectedAlwaysOnUsbChanged(AlwaysOnUsbMode value) { if (!_isInitializing) _ = ApplyAsync(() => _hardware.SetAlwaysOnUsbAsync(value), "Always on USB", $"Set to {value}"); }
@@ -256,12 +260,16 @@ public partial class DashboardViewModel : ObservableObject
     partial void OnMaxFanSpeedChanged(bool value)
     {
         if (!_isInitializing)
+        {
+            WorkspaceLogger.LogAction("MaxFanSpeedToggle", $"Toggled to {value}");
             _ = ApplyAsync(() => _hardware.SetMaxFanSpeedAsync(value), "Maximum Fan Speed", value ? "Enabled (Max RPM)" : "Disabled (Normal Curve)");
+        }
     }
 
     [RelayCommand]
     public async Task ApplyCustomPowerLimitsAsync()
     {
+        WorkspaceLogger.LogAction("ApplyCustomLimitsButton", $"Clicked (MaxFan={MaxFanSpeed}, LockFan={LockFanController}, PL2={CpuShortTermWatts}W, PL1={CpuLongTermWatts}W, cTGP={GpuCtgpWatts}W)");
         var limits = new CustomPowerLimits(CpuShortTermWatts, CpuLongTermWatts, CpuShortTermWatts + 15, GpuCtgpWatts, 25, 87, MaxFanSpeed, LockFanController);
         await ApplyAsync(() => _hardware.SetCustomPowerLimitsAsync(limits), "Custom Mode", "Applied EC power limits & fan settings.");
     }

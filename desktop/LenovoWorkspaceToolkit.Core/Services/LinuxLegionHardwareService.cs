@@ -797,14 +797,16 @@ public class LinuxLegionHardwareService : ILegionHardwareService
 
     private static bool WriteSysfs(string path, string value)
     {
+        var sw = Stopwatch.StartNew();
         try
         {
             File.WriteAllText(path, value);
+            sw.Stop();
+            WorkspaceLogger.LogSysfsWrite(path, value, true, ReadFirstLine(path), sw.ElapsedMilliseconds);
             return true;
         }
         catch (UnauthorizedAccessException)
         {
-            // Fallback to pkexec tee if available on Linux desktop
             try
             {
                 using var proc = Process.Start(new ProcessStartInfo
@@ -821,10 +823,23 @@ public class LinuxLegionHardwareService : ILegionHardwareService
                 proc.StandardInput.Write(value);
                 proc.StandardInput.Close();
                 proc.WaitForExit(3000);
-                return proc.ExitCode == 0;
+                sw.Stop();
+                bool ok = proc.ExitCode == 0;
+                WorkspaceLogger.LogSysfsWrite(path, value, ok, ReadFirstLine(path), sw.ElapsedMilliseconds);
+                return ok;
             }
-            catch { return false; }
+            catch (Exception ex)
+            {
+                sw.Stop();
+                WorkspaceLogger.Error("SYSFS", $"pkexec write failed for {path}", ex);
+                return false;
+            }
         }
-        catch { return false; }
+        catch (Exception ex)
+        {
+            sw.Stop();
+            WorkspaceLogger.LogSysfsWrite(path, value, false, ex.Message, sw.ElapsedMilliseconds);
+            return false;
+        }
     }
 }
