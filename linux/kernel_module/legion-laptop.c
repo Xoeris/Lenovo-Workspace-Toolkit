@@ -1316,7 +1316,13 @@ static const struct model_config model_m2cn = {
 	.access_method_temperature = ACCESS_METHOD_WMI3,
 	.access_method_fancurve = ACCESS_METHOD_WMI3,
 	.wmi_fancurve_speed_only = true,
-	.access_method_fanfullspeed = ACCESS_METHOD_WMI,
+	/*
+	 * Same EC (0x8227) as model_m3cn_8227: the legacy Fan_Set_FullSpeed WMI
+	 * call is accepted but ignored on M2CN40WW; Other Method FEA 2 works,
+	 * and only in custom power mode.
+	 */
+	.access_method_fanfullspeed = ACCESS_METHOD_WMI3,
+	.fanfullspeed_requires_custom_powermode = true,
 	.acpi_check_dev = false,
 	.ramio_physical_start = 0xFE0B0400,
 	.ramio_size = 0x600
