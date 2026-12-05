@@ -84,10 +84,10 @@ Or build it yourself:
 
 ```bash
 dotnet build LenovoWorkspaceToolkit.sln
-dotnet run --project desktop/LenovoWorkspaceToolkit.App/LenovoWorkspaceToolkit.App.csproj
+dotnet run --project LenovoWorkspaceToolkit.Avalonia/LenovoWorkspaceToolkit.Avalonia.csproj
 
-dotnet publish desktop/LenovoWorkspaceToolkit.App/LenovoWorkspaceToolkit.App.csproj -c Release -o publish/app
-dotnet publish desktop/LenovoWorkspaceToolkit.CLI/LenovoWorkspaceToolkit.CLI.csproj -c Release -o publish/cli
+dotnet publish LenovoWorkspaceToolkit.Avalonia/LenovoWorkspaceToolkit.Avalonia.csproj -c Release -o publish/app
+dotnet publish LenovoWorkspaceToolkit.CLI/LenovoWorkspaceToolkit.CLI.csproj -c Release -o publish/cli
 ```
 
 ## Command line

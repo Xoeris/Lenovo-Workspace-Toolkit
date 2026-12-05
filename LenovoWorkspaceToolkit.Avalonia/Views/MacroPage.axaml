@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:LenovoWorkspaceToolkit.Avalonia.Controls"
+             x:Class="LenovoWorkspaceToolkit.Avalonia.Views.MacroPage">
+    <StackPanel Spacing="8">
+        <TextBlock Classes="page-title" Text="Macro" Margin="0,12,0,4" />
+        <TextBlock Text="You can record series of key presses and invoke them using the number pad on your keyboard."
+                   Classes="page-desc" Margin="0,0,0,14" />
+
+        <controls:CardControl Title="Enable" Subtitle="Lenovo Workspace Toolkit must be running for macros to work.">
+            <controls:CardControl.ActionContent>
+                <ToggleSwitch IsChecked="{Binding IsEnabled}" OnContent="" OffContent="" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <!-- Exact Numpad Left + Settings Right Layout -->
+        <Grid ColumnDefinitions="Auto,24,*" Margin="0,12,0,0">
+            <!-- 3x3 + 0 Numpad Grid -->
+            <StackPanel Grid.Column="0" Spacing="8" VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Width="48" Height="48" Padding="0" Content="7" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=7}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="7" />
+                    <Button Width="48" Height="48" Padding="0" Content="8" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=8}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="8" />
+                    <Button Width="48" Height="48" Padding="0" Content="9" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=9}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="9" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Width="48" Height="48" Padding="0" Content="4" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=4}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="4" />
+                    <Button Width="48" Height="48" Padding="0" Content="5" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=5}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="5" />
+                    <Button Width="48" Height="48" Padding="0" Content="6" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=6}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="6" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Width="48" Height="48" Padding="0" Content="1" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=1}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="1" />
+                    <Button Width="48" Height="48" Padding="0" Content="2" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=2}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="2" />
+                    <Button Width="48" Height="48" Padding="0" Content="3" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=3}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="3" />
+                </StackPanel>
+                <Button Width="48" Height="48" Padding="0" Content="0" FontSize="16" Classes.accent="{Binding SelectedKey, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding SelectKeyCommand}" CommandParameter="0" />
+            </StackPanel>
+
+            <!-- Right-side Macro Settings Cards -->
+            <StackPanel Grid.Column="2">
+                <controls:CardControl IconSymbol="ArrowRepeatAll" Title="Repeat" IsEnabled="{Binding IsEnabled}">
+                    <controls:CardControl.ActionContent>
+                        <ComboBox Width="180" ItemsSource="{Binding RepeatModes}" SelectedItem="{Binding RepeatMode}" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+
+                <controls:CardControl IconSymbol="Clock" Title="Ignore delays" IsEnabled="{Binding IsEnabled}">
+                    <controls:CardControl.ActionContent>
+                        <ToggleSwitch IsChecked="{Binding IgnoreDelays}" OnContent="" OffContent="" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+
+                <controls:CardControl IconSymbol="ArrowRight" Title="Interrupt if another key was pressed" IsEnabled="{Binding IsEnabled}">
+                    <controls:CardControl.ActionContent>
+                        <ToggleSwitch IsChecked="{Binding InterruptOnKeyPress}" OnContent="" OffContent="" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+
+                <controls:CardControl IconSymbol="Settings" Title="Recording options">
+                    <controls:CardControl.ActionContent>
+                        <ComboBox Width="180" ItemsSource="{Binding RecordingOptionList}" SelectedItem="{Binding RecordingOptions}" />
+                    </controls:CardControl.ActionContent>
+                </controls:CardControl>
+
+                <Button Classes="accent" Content="Record" Command="{Binding StartRecordingCommand}" HorizontalAlignment="Right" Margin="0,10,0,0" />
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

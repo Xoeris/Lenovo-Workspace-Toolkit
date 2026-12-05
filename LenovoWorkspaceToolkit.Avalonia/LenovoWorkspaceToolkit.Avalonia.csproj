@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <RootNamespace>LenovoWorkspaceToolkit.Avalonia</RootNamespace>
+    <AssemblyName>LenovoWorkspaceToolkit</AssemblyName>
+    <Product>Lenovo Workspace Toolkit</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="FluentIcons.Avalonia" Version="1.1.271" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LenovoWorkspaceToolkit.Lib\LenovoWorkspaceToolkit.Lib.csproj" />
+    <ProjectReference Include="..\LenovoWorkspaceToolkit.Lib.Automation\LenovoWorkspaceToolkit.Lib.Automation.csproj" />
+    <ProjectReference Include="..\LenovoWorkspaceToolkit.Lib.Macro\LenovoWorkspaceToolkit.Lib.Macro.csproj" />
+  </ItemGroup>
+</Project>

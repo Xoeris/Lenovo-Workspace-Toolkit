@@ -8,4 +8,4 @@ echo "Building Lenovo Workspace Toolkit for macOS..."
 dotnet build LenovoWorkspaceToolkit.sln -c Debug
 
 echo "Launching Lenovo Workspace Toolkit..."
-exec dotnet run --project desktop/LenovoWorkspaceToolkit.App/LenovoWorkspaceToolkit.App.csproj --no-build
+exec dotnet run --project LenovoWorkspaceToolkit.Avalonia/LenovoWorkspaceToolkit.Avalonia.csproj --no-build

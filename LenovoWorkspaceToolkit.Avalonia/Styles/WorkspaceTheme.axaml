@@ -1,0 +1,221 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ic="using:FluentIcons.Avalonia">
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#202020" />
+                    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#2D2D2D" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#393939" />
+                    <SolidColorBrush x:Key="CardHoverBrush" Color="#3F3F3F" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#3C3C3C" />
+                    <SolidColorBrush x:Key="NavActiveBrush" Color="#2D2D2D" />
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C5C5C5" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#4CC2FF" />
+                    <SolidColorBrush x:Key="AccentButtonBg" Color="#4CC2FF" />
+                    <SolidColorBrush x:Key="AccentButtonFg" Color="#000000" />
+                    <SolidColorBrush x:Key="ProgressTrackBrush" Color="#E6E6E6" />
+                    <SolidColorBrush x:Key="CautionBrush" Color="#FCE100" />
+                    <SolidColorBrush x:Key="CautionBgBrush" Color="#33FCE100" />
+                    <SolidColorBrush x:Key="LogBadgeBg" Color="#FF9800" />
+                    <SolidColorBrush x:Key="DeviceBadgeBg" Color="#202020" />
+                    <SolidColorBrush x:Key="DeviceBadgeBorderBrush" Color="#353535" />
+                    <SolidColorBrush x:Key="SensorBarFillBrush" Color="#0288D1" />
+                    <SolidColorBrush x:Key="ControlFillBrush" Color="#454545" />
+                    <SolidColorBrush x:Key="ControlBorderBrush" Color="#00000000" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#4CC2FF" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#000000" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#4CC2FF" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#4CC2FF" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F3F3F3" />
+                    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#FBFBFB" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FEFEFE" />
+                    <SolidColorBrush x:Key="CardHoverBrush" Color="#F6F6F6" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#E5E5E5" />
+                    <SolidColorBrush x:Key="NavActiveBrush" Color="#FBFBFB" />
+                    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1A1A1A" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#616161" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#0067C0" />
+                    <SolidColorBrush x:Key="AccentButtonBg" Color="#0067C0" />
+                    <SolidColorBrush x:Key="AccentButtonFg" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ProgressTrackBrush" Color="#E6E6E6" />
+                    <SolidColorBrush x:Key="CautionBrush" Color="#9D5D00" />
+                    <SolidColorBrush x:Key="CautionBgBrush" Color="#22FCE100" />
+                    <SolidColorBrush x:Key="LogBadgeBg" Color="#FF9800" />
+                    <SolidColorBrush x:Key="DeviceBadgeBg" Color="#F3F3F3" />
+                    <SolidColorBrush x:Key="DeviceBadgeBorderBrush" Color="#E0E0E0" />
+                    <SolidColorBrush x:Key="SensorBarFillBrush" Color="#0288D1" />
+                    <SolidColorBrush x:Key="ControlFillBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ControlBorderBrush" Color="#E5E5E5" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#0067C0" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#0067C0" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#0067C0" />
+                    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FFFFFF" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- Page Title (Exact WPF-UI 24px SemiBold) -->
+    <Style Selector="TextBlock.page-title">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Margin" Value="0,12,0,16" />
+    </Style>
+
+    <!-- Section / Group Header (Exact WPF-UI 20px Medium) -->
+    <Style Selector="TextBlock.group-title">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Margin" Value="0,16,0,12" />
+    </Style>
+
+    <!-- Card Container (Exact WPF-UI CardControl) -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Padding" Value="16,17" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <!-- Sensor Card -->
+    <Style Selector="Border.sensor-card">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="14,12" />
+    </Style>
+
+    <!-- Text under a page title (WPF-UI body text) -->
+    <Style Selector="TextBlock.page-desc">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- Accent Primary Button (Blue "Add new" / "Record") -->
+    <Style Selector="Button.accent">
+        <Setter Property="Background" Value="{DynamicResource AccentButtonBg}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentButtonFg}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="40,8" />
+    </Style>
+    <!-- Fluent's own Button.accent template colours win over plain setters -->
+    <Style Selector="Button.accent /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource AccentButtonBg}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentButtonFg}" />
+    </Style>
+
+    <!-- Left Vertical Navigation Tile (Exact WPF-UI NavigationStore) -->
+    <Style Selector="Button.nav-tile">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Width" Value="66" />
+        <Setter Property="Height" Value="58" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.nav-tile:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource NavActiveBrush}" />
+    </Style>
+    <Style Selector="Button.nav-tile.active">
+        <Setter Property="Background" Value="{DynamicResource NavActiveBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <!-- WPF-UI shows the selected page's icon filled, in the accent colour -->
+    <Style Selector="Button.nav-tile.active ic|SymbolIcon">
+        <Setter Property="IconVariant" Value="Filled" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Button.nav-tile ic|SymbolIcon">
+        <Setter Property="FontSize" Value="24" />
+    </Style>
+
+    <!-- Settings Sub-Nav Item -->
+    <Style Selector="Button.settings-nav">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.settings-nav:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource CardHoverBrush}" />
+    </Style>
+    <Style Selector="Button.settings-nav.active">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+    </Style>
+
+    <!-- Sensor Mini ProgressBar -->
+    <Style Selector="ProgressBar.sensor-bar">
+        <Setter Property="Height" Value="6" />
+        <Setter Property="MinHeight" Value="6" />
+        <Setter Property="MinWidth" Value="40" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Background" Value="{DynamicResource ProgressTrackBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SensorBarFillBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- WPF-UI 2.x filled controls: grey fill, no outline in dark mode -->
+    <Style Selector="ComboBox, Button:not(.nav-tile):not(.settings-nav):not(.accent)">
+        <Setter Property="Background" Value="{DynamicResource ControlFillBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="ComboBox">
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="12,6,8,6" />
+    </Style>
+
+    <!-- Disabled cards fade like WPF-UI's greyed CardControl -->
+    <Style Selector=":is(UserControl):disabled">
+        <Setter Property="Opacity" Value="0.45" />
+    </Style>
+
+    <!-- Keyboard profile tabs: card grey, selected one solid Windows blue -->
+    <Style Selector="Button.profile">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="Height" Value="36" />
+    </Style>
+    <Style Selector="Button.profile.selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="#0067C0" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!-- Square outlined icon buttons beside the keyboard preview -->
+    <Style Selector="Button.icon-tile">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+        <Setter Property="Width" Value="44" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+</Styles>

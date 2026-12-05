@@ -7,7 +7,7 @@ cd "$SCRIPT_DIR"
 echo "Building Lenovo Workspace Toolkit..."
 dotnet build LenovoWorkspaceToolkit.sln -c Debug
 
-APP_BIN="$SCRIPT_DIR/desktop/LenovoWorkspaceToolkit.App/bin/Debug/net8.0/LenovoWorkspaceToolkit"
+APP_BIN="$SCRIPT_DIR/desktop/LenovoWorkspaceToolkit.Avalonia/bin/Debug/net8.0/LenovoWorkspaceToolkit"
 
 # Allow root to connect to X11/XWayland display if xhost is available
 if command -v xhost >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ]; then

@@ -3,13 +3,17 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.Core", "desktop\LenovoWorkspaceToolkit.Core\LenovoWorkspaceToolkit.Core.csproj", "{A1B2C3D4-E5F6-4789-A012-3456789ABCDE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.Lib", "LenovoWorkspaceToolkit.Lib\LenovoWorkspaceToolkit.Lib.csproj", "{A1B2C3D4-E5F6-4789-A012-3456789ABCDE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.App", "desktop\LenovoWorkspaceToolkit.App\LenovoWorkspaceToolkit.App.csproj", "{B2C3D4E5-F6A7-4890-B123-456789ABCDEF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.Avalonia", "LenovoWorkspaceToolkit.Avalonia\LenovoWorkspaceToolkit.Avalonia.csproj", "{B2C3D4E5-F6A7-4890-B123-456789ABCDEF}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.CLI", "desktop\LenovoWorkspaceToolkit.CLI\LenovoWorkspaceToolkit.CLI.csproj", "{C2141C32-3E19-4035-B386-0EC22F92D7C9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.CLI", "LenovoWorkspaceToolkit.CLI\LenovoWorkspaceToolkit.CLI.csproj", "{C2141C32-3E19-4035-B386-0EC22F92D7C9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.Lib.Automation", "LenovoWorkspaceToolkit.Lib.Automation\LenovoWorkspaceToolkit.Lib.Automation.csproj", "{B2E25790-13FC-47DE-87C4-317D6B23F06F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LenovoWorkspaceToolkit.Lib.Macro", "LenovoWorkspaceToolkit.Lib.Macro\LenovoWorkspaceToolkit.Lib.Macro.csproj", "{0832BEFD-52D8-4C37-AB19-AA0E24097427}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -57,6 +61,30 @@ Global
 		{C2141C32-3E19-4035-B386-0EC22F92D7C9}.Release|x64.Build.0 = Release|Any CPU
 		{C2141C32-3E19-4035-B386-0EC22F92D7C9}.Release|x86.ActiveCfg = Release|Any CPU
 		{C2141C32-3E19-4035-B386-0EC22F92D7C9}.Release|x86.Build.0 = Release|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Debug|x64.Build.0 = Debug|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Debug|x86.Build.0 = Debug|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Release|x64.ActiveCfg = Release|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Release|x64.Build.0 = Release|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Release|x86.ActiveCfg = Release|Any CPU
+		{B2E25790-13FC-47DE-87C4-317D6B23F06F}.Release|x86.Build.0 = Release|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Debug|x64.Build.0 = Debug|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Debug|x86.Build.0 = Debug|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Release|x64.ActiveCfg = Release|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Release|x64.Build.0 = Release|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Release|x86.ActiveCfg = Release|Any CPU
+		{0832BEFD-52D8-4C37-AB19-AA0E24097427}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

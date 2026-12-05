@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:controls="using:LenovoWorkspaceToolkit.Avalonia.Controls"
+             x:Class="LenovoWorkspaceToolkit.Avalonia.Views.BatteryPage">
+    <StackPanel>
+        <TextBlock Classes="page-title" Text="Battery" />
+
+        <!-- Exact Battery Hero Header -->
+        <StackPanel Orientation="Horizontal" Spacing="24" Margin="8,16,0,32">
+            <ic:SymbolIcon Symbol="Battery8" FontSize="72" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding PercentageText}" FontSize="32" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="{Binding StatusText}" FontSize="16" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0" />
+            </StackPanel>
+        </StackPanel>
+
+        <controls:CardControl Title="Battery temperature" Margin="0,0,0,16" Subtitle="Current temperature of the battery.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding TemperatureText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl Title="Discharge rate" Subtitle="Rate at which battery is charged (+), or discharged (-).">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding DischargeRateText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl Title="Minimum discharge rate" Subtitle="Minimum rate at which battery is charged (+), or discharged (-).">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding MinDischargeRateText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl Title="Maximum discharge rate" Subtitle="Maximum rate at which battery is charged (+), or discharged (-).">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding MaxDischargeRateText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl Title="Current capacity" Subtitle="Current battery capacity.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding CurrentCapacityText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl Title="Full charge capacity" Subtitle="Battery capacity when fully charged.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding FullChargeCapacityText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl Title="Design capacity" Subtitle="Factory rated battery capacity.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding DesignCapacityText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+
+        <controls:CardControl Title="Cycle count" Subtitle="Total charge cycles recorded.">
+            <controls:CardControl.ActionContent>
+                <TextBlock Text="{Binding CycleCountText}" FontSize="14" />
+            </controls:CardControl.ActionContent>
+        </controls:CardControl>
+    </StackPanel>
+</UserControl>

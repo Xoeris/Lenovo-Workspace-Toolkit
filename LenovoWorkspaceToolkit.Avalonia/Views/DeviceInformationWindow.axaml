@@ -1,0 +1,140 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ic="using:FluentIcons.Avalonia"
+        x:Class="LenovoWorkspaceToolkit.Avalonia.Views.DeviceInformationWindow"
+        Title="Device Information"
+        Width="950"
+        Height="570"
+        MinWidth="700"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppSurfaceBrush}">
+    <Window.Styles>
+        <!-- LLT DeviceInformationWindow: outlined card, icon + caption + bold value rows -->
+        <Style Selector="Border.info-card">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style Selector="TextBlock.caption">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+        <Style Selector="TextBlock.value">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="ic|SymbolIcon.row">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Margin="16,12,16,12" Spacing="8">
+            <ic:SymbolIcon Symbol="Laptop" FontSize="16" VerticalAlignment="Center" />
+            <TextBlock Text="Device Information" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <Grid ColumnDefinitions="*,10,*" Margin="16,0,16,12">
+                <StackPanel Grid.Column="0">
+                    <Border Classes="info-card">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+                                <ic:SymbolIcon Symbol="Laptop" FontSize="18" />
+                                <TextBlock Text="Device" FontSize="15" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <TextBlock x:Name="ModelLargeText" FontSize="15" FontWeight="Bold" Margin="0,0,0,12" />
+                            <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,10">
+                                <ic:SymbolIcon Classes="row" Symbol="Window" />
+                                <TextBlock Grid.Column="1" x:Name="OsText" Classes="value" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,10">
+                                <ic:SymbolIcon Classes="row" Symbol="Building" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="Manufacturer:" Margin="0,0,4,0" />
+                                <TextBlock Grid.Column="2" x:Name="VendorText" Classes="value" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,10">
+                                <ic:SymbolIcon Classes="row" Symbol="Tag" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="Model:" Margin="0,0,4,0" />
+                                <TextBlock Grid.Column="2" x:Name="ModelText" Classes="value" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,10">
+                                <ic:SymbolIcon Classes="row" Symbol="NumberSymbol" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="Machine type:" Margin="0,0,4,0" />
+                                <TextBlock Grid.Column="2" x:Name="MtmText" Classes="value" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto,*">
+                                <ic:SymbolIcon Classes="row" Symbol="Code" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="BIOS version:" Margin="0,0,4,0" />
+                                <TextBlock Grid.Column="2" x:Name="BiosText" Classes="value" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="info-card">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+                                <ic:SymbolIcon Symbol="Info" FontSize="18" />
+                                <TextBlock Text="Platform and capabilities" FontSize="15" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,10">
+                                <ic:SymbolIcon Classes="row" Symbol="DeveloperBoard" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="EC firmware:" Margin="0,0,4,0" />
+                                <TextBlock Grid.Column="2" x:Name="EcText" Classes="value" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,10">
+                                <ic:SymbolIcon Classes="row" Symbol="PlugConnected" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="Kernel drivers:" Margin="0,0,4,0" />
+                                <TextBlock Grid.Column="2" x:Name="DriversText" Classes="value" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto,*">
+                                <ic:SymbolIcon Classes="row" Symbol="Folder" />
+                                <TextBlock Grid.Column="1" Classes="caption" Text="Sysfs:" Margin="0,0,4,0" />
+                                <TextBlock Grid.Column="2" x:Name="SysfsText" Classes="value" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <Border Classes="info-card">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+                                <ic:SymbolIcon Symbol="DeveloperBoard" FontSize="18" />
+                                <TextBlock Text="CPU" FontSize="15" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <TextBlock x:Name="CpuText" Classes="value" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="info-card">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+                                <ic:SymbolIcon Symbol="Games" FontSize="18" />
+                                <TextBlock Text="GPU" FontSize="15" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <TextBlock x:Name="GpuText" Classes="value" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="info-card">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+                                <ic:SymbolIcon Symbol="Database" FontSize="18" />
+                                <TextBlock Text="RAM" FontSize="15" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <TextBlock x:Name="RamText" Classes="value" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Classes="accent" Content="Close" Click="Close_Click" HorizontalAlignment="Right" Margin="16,0,16,16" />
+    </Grid>
+</Window>

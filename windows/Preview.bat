@@ -11,5 +11,5 @@ if errorlevel 1 (
 )
 
 echo Launching Lenovo Workspace Toolkit...
-dotnet run --project desktop\LenovoWorkspaceToolkit.App\LenovoWorkspaceToolkit.App.csproj --no-build
+dotnet run --project LenovoWorkspaceToolkit.Avalonia\LenovoWorkspaceToolkit.Avalonia.csproj --no-build
 endlocal

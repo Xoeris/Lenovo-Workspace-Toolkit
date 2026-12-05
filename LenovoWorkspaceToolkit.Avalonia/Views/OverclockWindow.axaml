@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:LenovoWorkspaceToolkit.Avalonia.Controls"
+        x:Class="LenovoWorkspaceToolkit.Avalonia.Views.OverclockWindow"
+        Title="Overclock GPU"
+        Width="650"
+        Height="360"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="{DynamicResource AppSurfaceBrush}">
+    <Grid RowDefinitions="*,Auto" Margin="20">
+        <StackPanel Grid.Row="0" Spacing="10">
+            <TextBlock Classes="page-title" Text="Overclock GPU" Margin="0,0,0,4" />
+            <TextBlock Text="Adjust discrete GPU core and memory clock offsets." Classes="page-desc" Margin="0,0,0,8" />
+
+            <controls:CardControl IconSymbol="TopSpeed" Title="Core Clock Offset (MHz)" Subtitle="Range: 0 to +200 MHz">
+                <controls:CardControl.ActionContent>
+                    <StackPanel Orientation="Horizontal">
+                        <Slider x:Name="CoreOffsetInput" Width="180" Minimum="0" Maximum="200" TickFrequency="10" IsSnapToTickEnabled="True" Value="0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding #CoreOffsetInput.Value, StringFormat='+{0:0} MHz'}" Width="75" Margin="10,0,0,0" FontWeight="Medium" VerticalAlignment="Center" />
+                    </StackPanel>
+                </controls:CardControl.ActionContent>
+            </controls:CardControl>
+
+            <controls:CardControl IconSymbol="DeveloperBoard" Title="Memory Clock Offset (MHz)" Subtitle="Range: 0 to +400 MHz">
+                <controls:CardControl.ActionContent>
+                    <StackPanel Orientation="Horizontal">
+                        <Slider x:Name="MemOffsetInput" Width="180" Minimum="0" Maximum="400" TickFrequency="25" IsSnapToTickEnabled="True" Value="0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding #MemOffsetInput.Value, StringFormat='+{0:0} MHz'}" Width="75" Margin="10,0,0,0" FontWeight="Medium" VerticalAlignment="Center" />
+                    </StackPanel>
+                </controls:CardControl.ActionContent>
+            </controls:CardControl>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="Cancel" Click="Close_Click" Padding="18,8" />
+            <Button Classes="accent" Content="Apply" Click="Close_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
