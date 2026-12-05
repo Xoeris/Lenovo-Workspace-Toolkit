@@ -1,97 +1,51 @@
 # Lenovo Workspace Toolkit
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet/8.0)
-[![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-11.2-0078D4.svg)](https://avaloniaui.net/)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-22C55E.svg)](#prerequisites)
+A control centre for Lenovo Legion and LOQ laptops on Linux, written in C# with .NET 8 and Avalonia 11.2. GPL-3.0.
 
-**Lenovo Workspace Toolkit** is an open-source, cross-platform hardware control center for **Lenovo Legion** and **Lenovo LOQ** laptops, written in **C# (.NET 8)** and **Avalonia UI 11**.
+The interface follows [LenovoLegionToolkit](https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit), which
+only runs on Windows. The hardware side talks to the Linux kernel: the `legion_laptop` driver from
+[LenovoLegionLinux](https://github.com/johnfanv2/LenovoLegionLinux), `ideapad_acpi`, platform profiles, hwmon, power
+supply, LEDs and the keyboard's USB HID.
 
-It faithfully ports the Windows 11 Fluent UI/UX design and workflow of [**LenovoLegionToolkit**](https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit) from Windows-only WPF into cross-platform Avalonia, and pairs it with native Linux hardware control powered by [**LenovoLegionLinux**](https://github.com/johnfanv2/LenovoLegionLinux) (`legion_laptop` kernel module, `ideapad_acpi`, `platform-profile`, `hwmon`, `power_supply`, `leds`, and Linux `HIDIOCSFEATURE` USB HID).
+Only Linux has a hardware backend so far. The app opens on Windows, but its controls do nothing there.
 
----
+## What it does
 
-## Table of Contents
+**Dashboard.** Four live cards, refreshed every 2 seconds: CPU (model, load, clock, fan 1, temperature, package power
+from RAPL), GPU (name, whether it is powered on, fan 2, temperature), motherboard and battery (PCH temperature, AC or
+battery, charge) and RAM and disks (memory use, NVMe/SATA temperatures).
 
-1. [Features Overview](#features-overview)
-2. [Linux Hardware & Sysfs Integration](#linux-hardware--sysfs-integration)
-3. [Architecture & Project Structure](#architecture--project-structure)
-4. [Prerequisites](#prerequisites)
-5. [Quick Start & Building](#quick-start--building)
-6. [Companion CLI (`lwt`)](#companion-cli-lwt)
-7. [Configuration, Logs & Autostart](#configuration-logs--autostart)
-8. [Troubleshooting](#troubleshooting)
-9. [Roadmap](#roadmap)
-10. [Credits & Acknowledgments](#credits--acknowledgments)
-11. [License](#license)
+Below them are the controls:
 
----
+- Power mode: Quiet, Balance, Performance, Extreme or Custom. Custom opens a window for CPU PL1/PL2 and GPU cTGP
+  limits, maximum fan speed, fan controller lock and a 10-point fan curve you edit by dragging the points.
+- Battery mode: Conservation (stops at 60%), Normal or Rapid Charge. Also overnight charging and always-on USB.
+- GPU working mode (Hybrid, Hybrid iGPU only, Hybrid auto, dGPU only), a button to power down the discrete GPU, and
+  GPU core and memory overclock offsets.
+- Display refresh rate (through `xrandr`), panel overdrive, microphone mute (`pactl` or `amixer`) and turning the
+  monitors off (`xset dpms force off`). These need X11.
+- Fn lock, Windows key lock, camera power, and the Y-logo and I/O port lights.
 
-## Features Overview
+**Battery.** Charge, temperature, current, minimum and maximum discharge rate, current, full and design capacity, and
+cycle count.
 
-### 1. Fluent Cross-Platform Shell & XIME.Animation
-- **Extended Client-Area Titlebar:** Custom draggable titlebar with integrated Fluent Minimize, Maximize/Restore, and Close caption buttons, plus:
-  - **Log Button:** Opens the rolling diagnostic log file (`workspace.log`) directly.
-  - **Device Model Pill:** Automatically detects your laptop model from `/sys/class/dmi/id` (e.g., `Legion Slim 5 16IRH8`, `LOQ 15IRX9`) and opens the **Device Information** modal dialog on click.
-  - **Instant Theme Toggle:** Switch between Dark (`#1C1C1C` / `#242424` / `#2B2B2B`) and Light (`#F3F3F3` / `#F9F9F9` / `#FFFFFF`) Fluent palettes at any time.
-- **NavigationStore Vertical Rail:** Compact vertical icon-above-label sidebar with active `#4CC2FF` accent pill indicator (`Dashboard`, `Keyboard`, `Battery`, `Actions`, `Macro`, `Downloads`, plus footer items `Settings`, `Donate`, `About`).
-- **XIME.Animation & Smooth Scroll:**
-  - Ported `SpringInterpolator` (damped harmonic oscillator), `MotionCurve`, and `MotionAnimator` from **XIME.Animation** for smooth 60fps spring fade + slide-up page transitions on sidebar navigation.
-  - Built-in `SmoothScrollController` (`XIME Smooth Scroll`) for damped-inertia mouse wheel scrolling across all pages.
+**Keyboard.** The white backlight level, or for 4-zone RGB keyboards, colours, brightness, speed, effects and six
+profiles. RGB is sent straight to the keyboard over `/dev/hidraw` (ITE `048D:C984`, `048D:C982` and similar Lenovo
+controllers). Per-key RGB is not supported yet.
 
-### 2. Dashboard & 4-Card Live Sensors (`SensorsControlV2`)
-- **4-Card Real-Time Telemetry Strip (2s polling):**
-  - **CPU:** Detected model name (`/proc/cpuinfo`), utilization (%), scaling core clock (GHz), Fan 1 speed (RPM), temperature (°C), and Intel/AMD RAPL package power draw (W).
-  - **GPU:** Detected discrete GPU name (`lspci`), runtime power state (`Active` / `Powered Off`), Fan 2 speed (RPM), and core temperature (°C).
-  - **Motherboard & Battery:** PCH temperature, AC adapter connection state (`AC Connected` / `On Battery`), and battery charge level with progress bar.
-  - **RAM & Disk:** Live memory utilization (`Used / Total GB` from `/proc/meminfo`) and NVMe/SATA Disk 1 & Disk 2 temperatures (`hwmon` `nvme` / `drivetemp`).
-- **Power Controls:**
-  - **Power Mode:** `Quiet`, `Balance`, `Performance`, `Extreme`, and `Custom`.
-  - **Dedicated Custom Mode (`GodModeWindow`):** Accessible via the gear button when `Custom` mode is selected. Includes:
-    - CPU Short-Term (PL2) and Long-Term (PL1) wattage limits.
-    - GPU Configurable TGP (cTGP) power limit.
-    - **Maximum Fan Speed** toggle (immediate EC write via `fan_fullspeed` / `fan_mode`).
-    - **Lock Fan Controller** toggle.
-    - **Interactive WPF-Style 10-Point Fan Curve Graph (`FanCurveControl`):** Drag circular nodes vertically on the Temperature (°C) vs. RPM canvas and write directly to `legion_hwmon`.
-  - **Battery Mode:** `Conservation` (60% cap), `Normal`, or `RapidCharge`.
-  - **Overnight Battery Charging** & **Always on USB** (`Off`, `OnWhenSleeping`, `OnAlways`).
-- **Graphics, Display & Audio Controls:**
-  - **GPU Working Mode:** `Hybrid`, `Hybrid-iGPU Only`, `Hybrid-Auto`, and `dGPU Only`.
-  - **Discrete GPU:** Live status indicator + `Deactivate` button (triggers PCI runtime suspend via `/sys/bus/pci/devices/0000:01:00.0/power/control=auto`).
-  - **Overclock GPU:** Toggle + dedicated `OverclockWindow` modal for Core & Memory clock offsets.
-  - **Refresh Rate:** Detects and switches display refresh rates via `xrandr`.
-  - **Overdrive:** Hardware panel overdrive toggle.
-  - **Microphone:** System microphone mute/unmute (`pactl` / `amixer`).
-  - **Turn Off Monitors:** Immediate DPMS display sleep (`xset dpms force off`).
-- **Input & Hardware Toggles:** `Fn Lock`, `Disable Win Key`, `Camera Power`, `Panel Y-Logo`, and `I/O Port` lights.
+**Actions.** Rules that run when the charger is plugged in or unplugged, or the battery runs low, and change the power
+or battery mode. They are checked in order from top to bottom.
 
-### 3. Battery Page
-- Hero battery percentage and AC/charging status header.
-- Detailed metric cards: **Battery temperature**, **Discharge rate**, **Minimum discharge rate**, **Maximum discharge rate**, **Current capacity (Wh)**, **Full charge capacity (Wh)**, **Design capacity (Wh)**, and **Cycle count**.
+**Macros.** Record key sequences on the number pad keys, with options for repeating, ignoring delays and stopping when
+another key is pressed. Playback uses `xdotool`.
 
-### 4. Keyboard Backlight & 4-Zone RGB
-- Brightness & Speed sliders, Smooth Transition toggle, and `1–6` profile tabs.
-- Visual Spectrum / LampArray per-key rainbow keyboard preview with Target Zone and Selection controls.
-- **Linux Hardware Control:**
-  - White keyboard backlight via `/sys/class/leds/*::kbd_backlight/brightness`.
-  - **4-Zone RGB USB HID (`RgbKeyboardService`):** Sends 33-byte Lenovo HID Feature Reports (`0xCC, 0x16, ...`) using Linux `ioctl(HIDIOCSFEATURE)` directly to `/dev/hidraw*` (supporting ITE `048D:C984`, `048D:C982`, and compatible Lenovo RGB controllers).
+**Settings.** Start with the desktop, minimise to tray or on close, always on top, compact mode, theme, and language
+(English, Indonesian, Japanese, Simplified Chinese, German, Spanish). The CLI can be linked to `~/.local/bin/lwt` from
+here, and writes can go through `pkexec` instead of running the whole app as root.
 
-### 5. Actions & Automation Engine
-- Background `AutomationEngine` (`PeriodicTimer`) monitors AC power adapter connect/disconnect and low-battery transitions.
-- Evaluates enabled `AutomationRule` pipelines top-to-bottom and executes hardware actions (`Power Mode`, `Battery Mode`) automatically with snackbar notifications.
-- Includes `Quick Actions` section (`Toggle OSD`, `Deactivate GPU`).
+The titlebar shows the laptop model (click it for device and BIOS details) and has a button that opens the log.
 
-### 6. Macros
-- Exact Numpad (`7–9`, `4–6`, `1–3`, `0`) key selector paired with `Repeat`, `Ignore delays`, `Interrupt if another key was pressed`, and `Recording options` cards, backed by `MacroEngine`.
-
-### 7. Two-Pane Settings Page
-- **App Behavior:** `Autorun` (creates/removes XDG `~/.config/autostart/lenovo-workspace-toolkit.desktop`), `Minimize to tray`, `Minimize on close`, `Lock Window Size`, `Pin to Top`, `Compact Mode`.
-- **Appearance:** Multi-language selector (`English`, `Bahasa Indonesia`, `日本語`, `简体中文`, `Deutsch`, `Español`), `Theme` (`System`, `Dark`, `Light`), and `Window Backdrop` (`Mica`, `Acrylic`, `None`).
-- **Power, Display, Smart Keys, Software Control, Updates, and Integrations:** Includes `Use Polkit (pkexec) for Linux Sysfs`, `Disable Lenovo Vantage / Hotkeys` service control, `Enable CLI`, and `Add CLI to PATH` (`~/.local/bin/lwt`).
-
----
-
-## Linux Hardware & Sysfs Integration
+## Where each feature reads and writes
 
 | Feature | Linux Sysfs / Device Interface |
 | :--- | :--- |
@@ -108,164 +62,77 @@ It faithfully ports the Windows 11 Fluent UI/UX design and workflow of [**Lenovo
 | **4-Zone RGB Keyboard** | `/dev/hidraw*` (`048D:*` / `17EF:*`) via `ioctl(HIDIOCSFEATURE)` |
 | **Discrete GPU Suspend** | `/sys/bus/pci/devices/0000:01:00.0/power/{runtime_status,control}` |
 
----
 
-## Architecture & Project Structure
+## Requirements
 
-```text
-Lenovo-Workspace-Toolkit/
-├── LenovoWorkspaceToolkit.sln
-├── linux/Preview.sh                                      # Linux build + elevated (sudo/pkexec) launcher
-├── windows\Preview.bat                                     # Windows build + launcher
-├── LICENSE                                         # GNU General Public License v3.0
-├── README.md
-└── desktop/
-    ├── LenovoWorkspaceToolkit.Core/                # Cross-platform Core library (.NET 8)
-    │   ├── Models/
-    │   │   └── HardwareModels.cs                   # PowerMode, BatteryMode, SensorSnapshot, FanCurvePoint, AppSettings
-    │   └── Services/
-    │       ├── ILegionHardwareService.cs           # Hardware abstraction interface
-    │       ├── LinuxLegionHardwareService.cs       # Full LenovoLegionLinux + ACPI + hwmon + RAPL backend
-    │       ├── HardwareServiceFactory.cs           # OS backend selector
-    │       ├── RgbKeyboardService.cs               # Linux HIDIOCSFEATURE 4-Zone RGB controller
-    │       ├── AutomationEngine.cs                 # Background AC/Battery automation pipeline runner
-    │       ├── MacroEngine.cs                      # Numpad macro recorder & playback engine
-    │       ├── DisplayAudioFeatureService.cs       # xrandr refresh rate, DPMS monitor off, pactl/amixer mic mute
-    │       ├── SoftwareAndCliService.cs            # Service control & ~/.local/bin/lwt PATH installer
-    │       ├── SystemIntegrationService.cs         # XDG Autostart (.desktop) & log viewer
-    │       ├── SettingsService.cs                  # JSON configuration persistence
-    │       └── WorkspaceLogger.cs                  # Thread-safe rolling file logger
-    ├── LenovoWorkspaceToolkit.App/                 # Avalonia 11.2 Fluent Desktop Application
-    │   ├── Animation/
-    │   │   └── XimeAnimation.cs                    # XIME.Animation spring physics + SmoothScrollController
-    │   ├── Controls/
-    │   │   ├── CardControl.axaml(.cs)              # Fluent card row control
-    │   │   └── FanCurveControl.axaml(.cs)          # Interactive 10-point draggable fan curve graph
-    │   ├── Styles/
-    │   │   └── WorkspaceTheme.axaml                # Dark & Light Fluent theme dictionaries
-    │   ├── ViewModels/
-    │   │   ├── MainWindowViewModel.cs
-    │   │   └── PageViewModels.cs
-    │   └── Views/
-    │       ├── MainWindow.axaml(.cs)               # Extended titlebar, NavigationStore rail, XIME animations
-    │       ├── DashboardPage.axaml(.cs)
-    │       ├── BatteryPage.axaml(.cs)
-    │       ├── KeyboardBacklightPage.axaml(.cs)
-    │       ├── AutomationPage.axaml(.cs)
-    │       ├── MacroPage.axaml(.cs)
-    │       ├── PackagesPage.axaml(.cs)
-    │       ├── SettingsPage.axaml(.cs)
-    │       ├── DonatePage.axaml(.cs)
-    │       ├── AboutPage.axaml(.cs)
-    │       ├── DeviceInformationWindow.axaml(.cs)
-    │       ├── GodModeWindow.axaml(.cs)
-    │       └── OverclockWindow.axaml(.cs)
-    └── LenovoWorkspaceToolkit.CLI/                 # Companion CLI (lwt)
-        └── Program.cs
-```
+- .NET 8 SDK or newer.
+- A recent kernel. `ideapad_acpi` and platform profiles are built in, but fan curves, power limits, overdrive and
+  hybrid mode need the `legion_laptop` module. A copy is included: `sudo linux/install-legion-module.sh` builds it,
+  installs it and loads it at boot.
+- Optional: `xrandr`, `xset`, `pactl` or `amixer`, `xdotool`.
 
----
+## Building and running
 
-## Prerequisites
+Writing to sysfs and `/dev/hidraw` needs root. `linux/Preview.sh` builds as your user and then starts the app with
+`sudo -E`, or `pkexec` when there is no terminal:
 
-- **[.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)** (or newer, such as .NET 10 SDK)
-- **Linux (recommended for full hardware control):**
-  - Built-in `ideapad_acpi` and `platform_profile` kernel drivers (included in modern Linux kernels).
-  - Optional but recommended: [**LenovoLegionLinux (`legion_laptop`)**](https://github.com/johnfanv2/LenovoLegionLinux) DKMS kernel module for full EC fan curves, custom power limits, overdrive, and hybrid mode.
-  - Optional desktop utilities: `xrandr` (refresh rate), `xset` (turn off monitors), `pactl` or `amixer` (microphone mute), `xdotool` (macro playback).
-- **Windows:** Windows 10 / 11 (x64).
-
----
-
-## Quick Start & Building
-
-### Linux (Development Preview with Root Access)
-`Preview.sh` builds as your regular user and launches the compiled binary with elevated privileges (`sudo -E` in terminals, or `pkexec` non-interactively) so sysfs and `/dev/hidraw*` writes work immediately:
 ```bash
-chmod +x Preview.sh
 ./linux/Preview.sh
 ```
 
-### Windows
-```bat
-windows\Preview.bat
-```
+Or build it yourself:
 
-### Manual Build & Run
 ```bash
 dotnet build LenovoWorkspaceToolkit.sln
 dotnet run --project desktop/LenovoWorkspaceToolkit.App/LenovoWorkspaceToolkit.App.csproj
-```
 
-### Release Publish
-```bash
 dotnet publish desktop/LenovoWorkspaceToolkit.App/LenovoWorkspaceToolkit.App.csproj -c Release -o publish/app
 dotnet publish desktop/LenovoWorkspaceToolkit.CLI/LenovoWorkspaceToolkit.CLI.csproj -c Release -o publish/cli
 ```
 
----
-
-## Companion CLI (`lwt`)
-
-Build and run the CLI directly (or enable **Settings → Integrations → Add CLI to PATH** to symlink `~/.local/bin/lwt`):
+## Command line
 
 ```bash
-# Show detected device, BIOS, OS, and active sysfs backend
-lwt info
-
-# Print live CPU, GPU, Fan RPM, RAPL power, and NVMe disk temperatures
-lwt sensors
-
-# Get or set Power Mode (Quiet | Balance | Performance | Extreme | Custom)
+lwt info                          # model, BIOS, OS and which driver is in use
+lwt sensors                       # temperatures, fans, power
 lwt power get
-sudo lwt power set Performance
-
-# Get or set Battery Mode (Conservation | Normal | RapidCharge)
+sudo lwt power set Performance    # Quiet | Balance | Performance | Extreme | Custom
 lwt battery get
-sudo lwt battery set Conservation
+sudo lwt battery set Conservation # Conservation | Normal | RapidCharge
+sudo lwt fan 3                    # auto, 1 to 5, or max
 ```
 
----
+## Files
 
-## Configuration, Logs & Autostart
-
-- **Settings JSON:** `~/.config/LenovoWorkspaceToolkit/settings.json` (Windows: `%AppData%\LenovoWorkspaceToolkit\settings.json`)
-- **Diagnostic Logs:** `~/.config/LenovoWorkspaceToolkit/logs/workspace.log` (also accessible via the orange **Log** button in the titlebar)
-- **Linux Autostart Entry:** `~/.config/autostart/lenovo-workspace-toolkit.desktop` (managed by **Settings → App Behavior → Autorun**)
-- **CLI Symlink:** `~/.local/bin/lwt` (managed by **Settings → Integrations → Add CLI to PATH**)
-
----
+- Settings: `~/.config/LenovoWorkspaceToolkit/settings.json`
+- Log: `~/.config/LenovoWorkspaceToolkit/logs/workspace.log`
+- Autostart: `~/.config/autostart/lenovo-workspace-toolkit.desktop`
 
 ## Troubleshooting
 
-- **Sysfs / Fan / Power Mode writes fail with permission denied:** Launch via `./linux/Preview.sh` (runs with `sudo -E`) or configure udev/polkit rules for `/sys/module/legion_laptop` and `/sys/firmware/acpi/platform_profile`.
-- **`legion_laptop` kernel module not detected:** The app automatically falls back to standard `ideapad_acpi` and `/sys/firmware/acpi/platform_profile`. To unlock full EC fan curves and custom wattage limits, install the `legion_laptop` DKMS module from [LenovoLegionLinux](https://github.com/johnfanv2/LenovoLegionLinux).
-- **Keyboard RGB doesn't change:** Ensure you are running with root privileges or have a udev rule granting write access to `/dev/hidraw*` for Vendor ID `048d` (ITE Tech).
+- **Permission denied when changing modes or fans.** Start the app with `linux/Preview.sh`, turn on pkexec in
+  Settings, or add udev/polkit rules for `/sys/module/legion_laptop` and `/sys/firmware/acpi/platform_profile`.
+- **Fan curve and power limits are missing.** `legion_laptop` is not loaded; without it the app falls back to
+  `ideapad_acpi` and the standard platform profile. Run `sudo linux/install-legion-module.sh`.
+- **Keyboard colours don't change.** The app needs write access to `/dev/hidraw*` for vendor `048d`, either as root
+  or through a udev rule.
 
----
+## Planned
 
-## Roadmap
+- A Windows hardware backend (WMI, NVAPI, DisplayConfig)
+- Per-key RGB
+- Refresh rate and monitor power on Wayland
+- Tray icon and on-screen indicators for Fn+Q, Caps Lock and refresh rate changes
 
-- Native Windows WMI / NVAPI / DisplayConfig backend parity in `LenovoWorkspaceToolkit.Core`
-- Per-key Spectrum RGB USB HID packet support (in addition to 4-Zone RGB)
-- Wayland-native refresh rate & display power control (`wlr-randr` / KDE `kscreen-doctor` / GNOME DBus)
-- Native system tray icon & OSD overlays (Fn+Q, Caps Lock, Refresh Rate)
+## Credits
 
----
-
-## Credits & Acknowledgments
-
-Lenovo Workspace Toolkit is built upon the work and generosity of the open-source community:
-
-- [**LenovoLegionToolkit**](https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit) by **Bartosz Cichecki** and the **LenovoLegionToolkit-Team** — Original Windows WPF UI/UX design, feature architecture, and hardware protocol references. Special thanks to **Metanome** for granting permission for this cross-platform port in [Discussion #513](https://github.com/orgs/LenovoLegionToolkit-Team/discussions/513).
-- [**LenovoLegionLinux**](https://github.com/johnfanv2/LenovoLegionLinux) by **johnfanv2** and contributors — Linux `legion_laptop` kernel driver, sysfs/hwmon EC interfaces, and fan curve documentation.
-- [**Avalonia UI**](https://github.com/AvaloniaUI/Avalonia) — Cross-platform .NET UI framework.
-- [**FluentIcons.Avalonia**](https://github.com/davidxuang/FluentIcons) — Fluent System Icons for Avalonia.
-- [**CommunityToolkit.Mvvm**](https://github.com/CommunityToolkit/dotnet) — Source-generated MVVM toolkit.
-- **XIME.Animation** — Spring physics, motion curves, and smooth scroll architecture.
-
----
+- [**LenovoLegionToolkit**](https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit) by **Bartosz Cichecki** and the **LenovoLegionToolkit-Team**: Original Windows WPF UI/UX design, feature architecture, and hardware protocol references. Special thanks to **Metanome** for granting permission for this cross-platform port in [Discussion #513](https://github.com/orgs/LenovoLegionToolkit-Team/discussions/513).
+- [**LenovoLegionLinux**](https://github.com/johnfanv2/LenovoLegionLinux) by **johnfanv2** and contributors: Linux `legion_laptop` kernel driver, sysfs/hwmon EC interfaces, and fan curve documentation.
+- [**Avalonia UI**](https://github.com/AvaloniaUI/Avalonia): Cross-platform .NET UI framework.
+- [**FluentIcons.Avalonia**](https://github.com/davidxuang/FluentIcons): Fluent System Icons for Avalonia.
+- [**CommunityToolkit.Mvvm**](https://github.com/CommunityToolkit/dotnet): Source-generated MVVM toolkit.
+- **XIME.Animation**: the spring page transitions and smooth scrolling.
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](LICENSE) file for the full license text.
+GPL-3.0. See [LICENSE](LICENSE).
