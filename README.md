@@ -21,9 +21,11 @@ Below them are the controls:
   limits, maximum fan speed, fan controller lock and a 10-point fan curve you edit by dragging the points.
 - Battery mode: Conservation (stops at 60%), Normal or Rapid Charge. Also overnight charging and always-on USB.
 - GPU working mode (Hybrid, Hybrid iGPU only, Hybrid auto, dGPU only), a button to power down the discrete GPU, and
-  GPU core and memory overclock offsets.
-- Display refresh rate (through `xrandr`), panel overdrive, microphone mute (`pactl` or `amixer`) and turning the
-  monitors off (`xset dpms force off`). These need X11.
+  GPU core and memory overclock offsets. The gear next to the discrete GPU opens Discrete GPU Management: the
+  processes keeping it awake (with force kill), a Keep dGPU awake switch and the polling interval.
+- Display refresh rate, panel overdrive, microphone mute (`pactl` or `amixer`) and turning the monitors off
+  (`xset dpms force off`). Under [Voltrix](https://github.com/Xoeris/Voltrix) the refresh rate lists the panel's real
+  rates and switches through the compositor; elsewhere it uses `xrandr`. Monitor off needs X11.
 - Fn lock, Windows key lock, camera power, and the Y-logo and I/O port lights.
 
 **Battery.** Charge, temperature, current, minimum and maximum discharge rate, current, full and design capacity, and
@@ -61,6 +63,8 @@ The titlebar shows the laptop model (click it for device and BIOS details) and h
 | **Y-Logo & I/O Port LEDs** | `/sys/class/leds/platform::ylogo/brightness` & `/sys/class/leds/platform::ioport/brightness` |
 | **4-Zone RGB Keyboard** | `/dev/hidraw*` (`048D:*` / `17EF:*`) via `ioctl(HIDIOCSFEATURE)` |
 | **Discrete GPU Suspend** | `/sys/bus/pci/devices/0000:01:00.0/power/{runtime_status,control}` |
+| **Discrete GPU Management** | NVIDIA PCI device found by vendor `0x10de` (`power/{runtime_status,control}`), processes from `/proc/*/fd` → `/dev/nvidia*` |
+| **Refresh Rate** | Voltrix: `$XDG_RUNTIME_DIR/voltrix/panel-rates` and `~/.config/voltrix/display.json`; otherwise `xrandr` |
 
 
 ## Requirements
@@ -99,8 +103,16 @@ lwt power get
 sudo lwt power set Performance    # Quiet | Balance | Performance | Extreme | Custom
 lwt battery get
 sudo lwt battery set Conservation # Conservation | Normal | RapidCharge
-sudo lwt fan 3                    # auto, 1 to 5, or max
+sudo lwt fan 3                    # auto, 1 to 4, or max
 ```
+
+## Project layout
+
+- `LenovoWorkspaceToolkit.Avalonia`: the app (pages, windows, styles)
+- `LenovoWorkspaceToolkit.Lib`: hardware services and models
+- `LenovoWorkspaceToolkit.Lib.Automation` and `LenovoWorkspaceToolkit.Lib.Macro`: the Actions and Macros engines
+- `LenovoWorkspaceToolkit.CLI`: the `lwt` command
+- `linux/`, `macos/`, `windows/`: preview scripts; `linux/` also has the `legion_laptop` module and its installer
 
 ## Files
 
@@ -121,7 +133,7 @@ sudo lwt fan 3                    # auto, 1 to 5, or max
 
 - A Windows hardware backend (WMI, NVAPI, DisplayConfig)
 - Per-key RGB
-- Refresh rate and monitor power on Wayland
+- Refresh rate on Wayland compositors other than Voltrix, and monitor power on Wayland
 - Tray icon and on-screen indicators for Fn+Q, Caps Lock and refresh rate changes
 
 ## Credits
