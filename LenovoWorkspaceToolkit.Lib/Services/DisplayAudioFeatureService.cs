@@ -26,10 +26,12 @@ public class DisplayAudioFeatureService
                 var output = p?.StandardOutput.ReadToEnd() ?? "";
                 p?.WaitForExit(1500);
 
-                foreach (Match m in Regex.Matches(output, @"(\d{2,3})\.\d{2}[*+\s]"))
+                // Only the active resolution's row: Xwayland also lists scaled fake modes at odd rates (161.83, 163.69...).
+                var active = output.Split('\n').FirstOrDefault(l => l.Contains('*')) ?? "";
+                foreach (Match m in Regex.Matches(active, @"(\d{2,3}\.\d{2})"))
                 {
-                    if (int.TryParse(m.Groups[1].Value, out var hz) && hz is >= 48 and <= 360)
-                        rates.Add(hz);
+                    var hz = (int)Math.Round(double.Parse(m.Value, System.Globalization.CultureInfo.InvariantCulture));
+                    if (hz is >= 48 and <= 360) rates.Add(hz);
                 }
             }
             catch { }
