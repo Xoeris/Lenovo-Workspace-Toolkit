@@ -19,6 +19,12 @@ public partial class DashboardPage : UserControl
         }
     }
 
+    private async void OpenDiscreteGpu_Click(object? sender, RoutedEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is Window owner)
+            await new DiscreteGpuWindow().ShowDialog(owner);
+    }
+
     private async void OpenOverclock_Click(object? sender, RoutedEventArgs e)
     {
         if (TopLevel.GetTopLevel(this) is Window owner)

@@ -1,0 +1,83 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ic="using:FluentIcons.Avalonia"
+        xmlns:controls="using:LenovoWorkspaceToolkit.Avalonia.Controls"
+        xmlns:services="using:LenovoWorkspaceToolkit.Lib.Services"
+        x:Class="LenovoWorkspaceToolkit.Avalonia.Views.DiscreteGpuWindow"
+        Title="Discrete GPU Management"
+        Width="650"
+        Height="560"
+        MinWidth="560"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppSurfaceBrush}">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Margin="16,12,16,4" Spacing="8">
+            <ic:SymbolIcon Symbol="DeveloperBoard" FontSize="16" VerticalAlignment="Center" />
+            <TextBlock Text="Discrete GPU Management" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1" Margin="16,0,16,0">
+            <TabItem Header="Processes" FontSize="14">
+                <Grid RowDefinitions="Auto,*" Margin="0,8,0,0">
+                    <controls:CardControl IconSymbol="Flash" Title="Status" x:Name="StatusCard" />
+                    <ScrollViewer Grid.Row="1">
+                        <StackPanel>
+                            <TextBlock x:Name="NoProcessesText" Text="No processes" Classes="page-desc" Margin="4,8" IsVisible="False" />
+                            <ItemsControl x:Name="ProcessList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="services:DiscreteGpuProcess">
+                                        <Border Classes="card" ToolTip.Tip="{Binding CommandLine}">
+                                            <Border.ContextMenu>
+                                                <ContextMenu>
+                                                    <MenuItem Header="Force Kill Process" Click="ForceKill_Click" Tag="{Binding Pid}" />
+                                                </ContextMenu>
+                                            </Border.ContextMenu>
+                                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                                <ic:SymbolIcon Symbol="Apps" FontSize="20" Margin="0,0,16,0" VerticalAlignment="Center" />
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Medium" />
+                                                    <TextBlock Text="{Binding Pid, StringFormat='PID {0}'}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                                                </StackPanel>
+                                                <Button Grid.Column="2" Classes="icon-tile" ToolTip.Tip="Force Kill Process" Click="ForceKill_Click" Tag="{Binding Pid}">
+                                                    <ic:SymbolIcon Symbol="Dismiss" FontSize="16" />
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Miscellaneous" FontSize="14">
+                <StackPanel Margin="0,8,0,0">
+                    <controls:CardControl IconSymbol="WeatherSunny" Title="Keep dGPU awake"
+                                          Subtitle="Maintains an active connection to the discrete GPU to prevent stuttering. This increases power consumption and reduces battery life.">
+                        <controls:CardControl.ActionContent>
+                            <ToggleSwitch x:Name="KeepAwakeToggle" OnContent="" OffContent="" IsCheckedChanged="KeepAwake_Changed" />
+                        </controls:CardControl.ActionContent>
+                    </controls:CardControl>
+                    <controls:CardControl IconSymbol="Timer" Title="Polling Interval" Subtitle="How often to check the discrete GPU for active processes.">
+                        <controls:CardControl.ActionContent>
+                            <ComboBox x:Name="IntervalCombo" Width="120" SelectedIndex="1" SelectionChanged="Interval_Changed">
+                                <ComboBoxItem Content="1 s" Tag="1" />
+                                <ComboBoxItem Content="2 s" Tag="2" />
+                                <ComboBoxItem Content="5 s" Tag="5" />
+                                <ComboBoxItem Content="10 s" Tag="10" />
+                            </ComboBox>
+                        </controls:CardControl.ActionContent>
+                    </controls:CardControl>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="16,8,16,16">
+            <TextBlock Text="Manage the processes keeping the discrete GPU awake, right-click a process to forcefully terminate it, or configure advanced settings."
+                       FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0" />
+            <Button Grid.Column="1" Classes="accent" Content="Close" Click="Close_Click" />
+        </Grid>
+    </Grid>
+</Window>
