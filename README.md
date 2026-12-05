@@ -1,6 +1,6 @@
 # Lenovo Workspace Toolkit
 
-A control centre for Lenovo Legion and LOQ laptops on Linux, written in C# with .NET 8 and Avalonia 11.2. GPL-3.0.
+A control centre for Lenovo Legion and LOQ laptops on Linux, written in C# with .NET 8 and Avalonia 11.2.
 
 The interface follows [LenovoLegionToolkit](https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit), which
 only runs on Windows. The hardware side talks to the Linux kernel: the `legion_laptop` driver from
