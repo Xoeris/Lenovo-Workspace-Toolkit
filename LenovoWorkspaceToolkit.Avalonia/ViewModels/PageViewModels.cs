@@ -151,6 +151,15 @@ public partial class DashboardViewModel : ObservableObject
         var s = await _hardware.GetSensorsAsync();
         var b = await _hardware.GetBatteryInformationAsync();
 
+        // Follow power mode changes made elsewhere (Fn+Q, desktop fan shortcuts) without applying them again.
+        var mode = await _hardware.GetPowerModeAsync();
+        if (mode != SelectedPowerMode && !_isInitializing)
+        {
+            _isInitializing = true;
+            SelectedPowerMode = mode;
+            _isInitializing = false;
+        }
+
         CpuModelName = s.CpuModelName;
         GpuModelName = s.GpuModelName;
         CpuPowerText = s.CpuPowerWatts > 0 ? $"{s.CpuPowerWatts:F0} W" : "-";
