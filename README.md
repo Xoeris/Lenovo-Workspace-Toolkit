@@ -23,9 +23,8 @@ Below them are the controls:
 - GPU working mode (Hybrid, Hybrid iGPU only, Hybrid auto, dGPU only), a button to power down the discrete GPU, and
   GPU core and memory overclock offsets. The gear next to the discrete GPU opens Discrete GPU Management: the
   processes keeping it awake (with force kill), a Keep dGPU awake switch and the polling interval.
-- Display refresh rate, panel overdrive, microphone mute (`pactl` or `amixer`) and turning the monitors off
-  (`xset dpms force off`). Under [Voltrix](https://github.com/Xoeris/Voltrix) the refresh rate lists the panel's real
-  rates and switches through the compositor; elsewhere it uses `xrandr`. Monitor off needs X11.
+- Display refresh rate (through `xrandr`), panel overdrive, microphone mute (`pactl` or `amixer`) and turning the
+  monitors off (`xset dpms force off`). Monitor off needs X11.
 - Fn lock, Windows key lock, camera power, and the Y-logo and I/O port lights.
 
 **Battery.** Charge, temperature, current, minimum and maximum discharge rate, current, full and design capacity, and
@@ -64,7 +63,7 @@ The titlebar shows the laptop model (click it for device and BIOS details) and h
 | **4-Zone RGB Keyboard** | `/dev/hidraw*` (`048D:*` / `17EF:*`) via `ioctl(HIDIOCSFEATURE)` |
 | **Discrete GPU Suspend** | `/sys/bus/pci/devices/0000:01:00.0/power/{runtime_status,control}` |
 | **Discrete GPU Management** | NVIDIA PCI device found by vendor `0x10de` (`power/{runtime_status,control}`), processes from `/proc/*/fd` → `/dev/nvidia*` |
-| **Refresh Rate** | Voltrix: `$XDG_RUNTIME_DIR/voltrix/panel-rates` and `~/.config/voltrix/display.json`; otherwise `xrandr` |
+| **Refresh Rate** | `xrandr` |
 
 
 ## Requirements
@@ -133,7 +132,7 @@ sudo lwt fan 3                    # auto, 1 to 4, or max
 
 - A Windows hardware backend (WMI, NVAPI, DisplayConfig)
 - Per-key RGB
-- Refresh rate on Wayland compositors other than Voltrix, and monitor power on Wayland
+- Refresh rate and monitor power on Wayland
 - Tray icon and on-screen indicators for Fn+Q, Caps Lock and refresh rate changes
 
 ## Credits
