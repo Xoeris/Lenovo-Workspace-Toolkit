@@ -12,6 +12,13 @@ public class DisplayAudioFeatureService
     public List<int> GetAvailableRefreshRates()
     {
         var rates = new SortedSet<int>();
+        // Voltrix publishes the panel's real rates; Xwayland's xrandr only knows the current one.
+        if (VoltrixPanelRatesPath is { } ratesFile && File.Exists(ratesFile))
+        {
+            foreach (var part in File.ReadAllText(ratesFile).Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                if (int.TryParse(part, out var hz) && hz is >= 24 and <= 500) rates.Add(hz);
+            if (rates.Count > 0) return rates.ToList();
+        }
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
             try
@@ -49,10 +56,25 @@ public class DisplayAudioFeatureService
     {
         if (!RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) return false;
         WorkspaceLogger.Info("Display", $"Switching display refresh rate to {hz} Hz.");
+        if (VoltrixPanelRatesPath is { } ratesFile && File.Exists(ratesFile) && VoltrixDisplayConfigPath is { } config)
+        {
+            // Voltrix watches this file and switches the panel mode itself.
+            Directory.CreateDirectory(Path.GetDirectoryName(config)!);
+            File.WriteAllText(config, $"{{\"refresh_hz\": {hz}}}\n");
+            return true;
+        }
         return RunProcess("xrandr", $"--rate {hz}")
                || RunProcess("wlr-randr", $"--output eDP-1 --mode 2560x1600@{hz}Hz")
                || RunProcess("wlr-randr", $"--output eDP-1 --mode 1920x1200@{hz}Hz");
     }
+
+    private static string? VoltrixPanelRatesPath =>
+        Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") is { Length: > 0 } run ? Path.Combine(run, "voltrix", "panel-rates") : null;
+
+    private static string? VoltrixDisplayConfigPath =>
+        (Environment.GetEnvironmentVariable("XDG_CONFIG_HOME") is { Length: > 0 } cfg ? cfg
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config"))
+        is var root ? Path.Combine(root, "voltrix", "display.json") : null;
 
     public bool TurnOffMonitors()
     {
